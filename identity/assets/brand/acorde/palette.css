@@ -1,0 +1,67 @@
+/* Aço e ardósia · valores de SteelPalette em app/lib/src/steel_theme.dart. */
+:root {
+  color-scheme: light dark;
+
+  --day-canvas: #F0F2F1;
+  --day-stage: #E1E6E7;
+  --day-shelf: #BBC9CB;
+  --day-accent: #35545F;
+  --day-ink: #1C2328;
+  --day-muted: #4B626B;
+  --day-line: #C7D0D2;
+  --night-canvas: #1C2328;
+  --night-stage: #2C3A42;
+  --night-shelf: #485A62;
+  --night-accent: #A7BEC7;
+  --night-ink: #F0F2F1;
+  --night-muted: #AFBDC1;
+  --night-line: #3F4E55;
+
+  /* Papéis de interface, Dia e Noite */
+  --bg: light-dark(var(--day-canvas), var(--night-canvas));
+  --surface: light-dark(var(--day-stage), var(--night-stage));
+  --shelf: light-dark(var(--day-shelf), var(--night-shelf));
+  --field: var(--bg);
+  --line: light-dark(var(--day-line), var(--night-line));
+  --ink: light-dark(var(--day-ink), var(--night-ink));
+  --muted: light-dark(var(--day-muted), var(--night-muted));
+  --action: light-dark(var(--day-accent), var(--night-accent));
+  --on-action: var(--bg);
+  --focus: var(--action);
+
+  /* Papel e pontas mantêm contraste entre si nos dois temas. */
+  --proof-paper: var(--day-canvas);
+  --proof-ink: var(--day-ink);
+  --note-top: var(--day-shelf);
+  --note-heart: var(--day-accent);
+  --note-base: var(--night-accent);
+
+  /* Segmentos · usar sempre com a forma e o nome.
+     Contraste mínimo de 3:1 com --bg e --surface nos dois temas. */
+  --seg-nicho: light-dark(#873A82, #E995E2);     /* losango · ameixa */
+  --seg-designer: light-dark(#2C6E8F, #7CC3E0);  /* círculo · azul */
+  --seg-arabe: light-dark(#A8561F, #E8A36B);     /* arco · cobre */
+
+  /* Famílias olfativas · usar sempre com o glifo e o nome.
+     Contraste mínimo de 3:1 com --bg e --surface nos dois temas. */
+  --fam-citrico: light-dark(#867D04, #EBE050);     /* gomo */
+  --fam-aromatico: light-dark(#6E519D, #C3A5F9);   /* ramo */
+  --fam-floral: light-dark(#BA367C, #FE80BC);      /* flor */
+  --fam-aquatico: light-dark(#037687, #5AD0E7);    /* ondas */
+  --fam-chipre: light-dark(#2F7434, #8BD28D);      /* musgo */
+  --fam-amadeirado: light-dark(#6D4D37, #BD9981);  /* árvore */
+  --fam-ambar: light-dark(#BB6802, #FFB06E);       /* resina */
+  --fam-gourmand: light-dark(#901D27, #E26B6A);    /* tablete */
+
+  /* Tiers · escala de tinta, do mais cheio (S) ao tracejado (D).
+     Não usam o acento nem as cores de classificação. */
+  --tier-s: var(--ink);
+  --tier-a: light-dark(#50565A, #AEB2B3);
+  --tier-b: light-dark(#BCBFC0, #444B4F);
+  --tier-edge: var(--muted);                     /* contorno de C e D */
+  --on-tier-s: var(--bg);
+  --on-tier-a: var(--bg);
+  --on-tier-b: var(--ink);
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }

@@ -1,0 +1,475 @@
+{
+  "schema": 1,
+  "photos": {
+    "openfume-biolane-eau-de-toilette-fraicheur": {
+      "author": "tacite · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3286010099327",
+      "url": "https://images.openbeautyfacts.org/images/products/328/601/009/9327/front_fr.7.400.jpg",
+      "file": "openfume-biolane-eau-de-toilette-fraicheur.webp",
+      "depiction": "frasco"
+    },
+    "openfume-chanel-coco-mademoiselle": {
+      "author": "Brownchl",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coco_mademoiselle.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Coco_mademoiselle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "file": "openfume-chanel-coco-mademoiselle.webp",
+      "depiction": "frasco"
+    },
+    "openfume-chanel-no-5-extrait-bottle": {
+      "author": "Arnaud 25",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chanel_N%C2%B05_-_1.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Chanel_N%C2%B05_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "file": "openfume-chanel-no-5-extrait-bottle.webp",
+      "depiction": "frasco"
+    },
+    "openfume-corine-de-farme-eau-de-toilette-pokemon": {
+      "author": "tacite · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3468080155534",
+      "url": "https://images.openbeautyfacts.org/images/products/346/808/015/5534/front_fr.6.400.jpg",
+      "file": "openfume-corine-de-farme-eau-de-toilette-pokemon.webp",
+      "depiction": "embalagem"
+    },
+    "openfume-cosmia-eau-de-cologne-amber": {
+      "author": "org-auchan-apaw · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3596710556892",
+      "url": "https://images.openbeautyfacts.org/images/products/359/671/055/6892/front_fr.24.400.jpg",
+      "file": "openfume-cosmia-eau-de-cologne-amber.webp",
+      "depiction": "frasco"
+    },
+    "openfume-cosmia-eau-de-cologne-brise-ambree": {
+      "author": "org-auchan-apaw · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3245678627167",
+      "url": "https://images.openbeautyfacts.org/images/products/324/567/862/7167/front_en.5.400.jpg",
+      "file": "openfume-cosmia-eau-de-cologne-brise-ambree.webp",
+      "depiction": "frasco"
+    },
+    "openfume-cosmia-eau-de-cologne-fraicheur": {
+      "author": "org-auchan-apaw · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3245678627150",
+      "url": "https://images.openbeautyfacts.org/images/products/324/567/862/7150/front_en.5.400.jpg",
+      "file": "openfume-cosmia-eau-de-cologne-fraicheur.webp",
+      "depiction": "frasco"
+    },
+    "openfume-cosmia-eau-de-cologne-lavande": {
+      "author": "org-auchan-apaw · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3596710556915",
+      "url": "https://images.openbeautyfacts.org/images/products/359/671/055/6915/front_fr.20.400.jpg",
+      "file": "openfume-cosmia-eau-de-cologne-lavande.webp",
+      "depiction": "frasco"
+    },
+    "openfume-cosmia-eau-de-cologne-lavande-authentique": {
+      "author": "org-auchan-apaw · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3245678627143",
+      "url": "https://images.openbeautyfacts.org/images/products/324/567/862/7143/front_en.5.400.jpg",
+      "file": "openfume-cosmia-eau-de-cologne-lavande-authentique.webp",
+      "depiction": "frasco"
+    },
+    "openfume-cosmia-eau-de-cologne-natural": {
+      "author": "org-auchan-apaw · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3596710556878",
+      "url": "https://images.openbeautyfacts.org/images/products/359/671/055/6878/front_fr.23.400.jpg",
+      "file": "openfume-cosmia-eau-de-cologne-natural.webp",
+      "depiction": "frasco"
+    },
+    "openfume-cosmia-eau-de-cologne-naturelle": {
+      "author": "org-auchan-apaw · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3245678627136",
+      "url": "https://images.openbeautyfacts.org/images/products/324/567/862/7136/front_fr.4.400.jpg",
+      "file": "openfume-cosmia-eau-de-cologne-naturelle.webp",
+      "depiction": "frasco"
+    },
+    "openfume-dashing-cool-aqua": {
+      "author": "abishek · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/8888202018052",
+      "url": "https://images.openbeautyfacts.org/images/products/888/820/201/8052/front_en.7.400.jpg",
+      "file": "openfume-dashing-cool-aqua.webp",
+      "depiction": "embalagem"
+    },
+    "openfume-fialka-eau-de-cologne": {
+      "author": "prepperapp · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/4820013195854",
+      "url": "https://images.openbeautyfacts.org/images/products/482/001/319/5854/front_de.3.400.jpg",
+      "file": "openfume-fialka-eau-de-cologne.webp",
+      "depiction": "frasco"
+    },
+    "openfume-fragonard-bleu-riviera": {
+      "author": "raphael · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3612060919160",
+      "url": "https://images.openbeautyfacts.org/images/products/361/206/091/9160/front_fr.3.400.jpg",
+      "file": "openfume-fragonard-bleu-riviera.webp",
+      "depiction": "embalagem"
+    },
+    "openfume-gin-tonic-original-78-man-blue": {
+      "author": "tacite · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/4051395582158",
+      "url": "https://images.openbeautyfacts.org/images/products/405/139/558/2158/front_fr.7.400.jpg",
+      "file": "openfume-gin-tonic-original-78-man-blue.webp",
+      "depiction": "embalagem"
+    },
+    "openfume-giorgio-armani-armani-si": {
+      "author": "openfoodfacts-contributors · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3605521816658",
+      "url": "https://images.openbeautyfacts.org/images/products/360/552/181/6658/front_fr.5.400.jpg",
+      "file": "openfume-giorgio-armani-armani-si.webp",
+      "depiction": "embalagem"
+    },
+    "openfume-hugo-boss-alive": {
+      "author": "mitxina · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3614228830515",
+      "url": "https://images.openbeautyfacts.org/images/products/361/422/883/0515/front_nl.5.400.jpg",
+      "file": "openfume-hugo-boss-alive.webp",
+      "depiction": "embalagem"
+    },
+    "openfume-hugo-boss-boss-woman": {
+      "author": "elcoco · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/0737052057989",
+      "url": "https://images.openbeautyfacts.org/images/products/073/705/205/7989/front_es.9.400.jpg",
+      "file": "openfume-hugo-boss-boss-woman.webp",
+      "depiction": "embalagem"
+    },
+    "openfume-hugo-boss-bottled": {
+      "author": "oli6 · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/0737052351100",
+      "url": "https://images.openbeautyfacts.org/images/products/073/705/235/1100/front_fr.9.400.jpg",
+      "file": "openfume-hugo-boss-bottled.webp",
+      "depiction": "embalagem"
+    },
+    "openfume-jeanne-arthes-sexy-boy": {
+      "author": "openfoodfacts-contributors · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3430750793537",
+      "url": "https://images.openbeautyfacts.org/images/products/343/075/079/3537/front_fr.3.400.jpg",
+      "file": "openfume-jeanne-arthes-sexy-boy.webp",
+      "depiction": "embalagem"
+    },
+    "openfume-les-petits-plaisirs-eau-de-toilette-vanille-monoi": {
+      "author": "sebleouf · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3331840871800",
+      "url": "https://images.openbeautyfacts.org/images/products/333/184/087/1800/front_fr.5.400.jpg",
+      "file": "openfume-les-petits-plaisirs-eau-de-toilette-vanille-monoi.webp",
+      "depiction": "frasco"
+    },
+    "openfume-loewe-solo": {
+      "author": "jtorrex · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/8426017070485",
+      "url": "https://images.openbeautyfacts.org/images/products/842/601/707/0485/front_en.3.400.jpg",
+      "file": "openfume-loewe-solo.webp",
+      "depiction": "embalagem"
+    },
+    "openfume-marque-repere-eau-de-cologne-ambree-flacon": {
+      "author": "scamark · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3564700569603",
+      "url": "https://images.openbeautyfacts.org/images/products/356/470/056/9603/front_fr.3.400.jpg",
+      "file": "openfume-marque-repere-eau-de-cologne-ambree-flacon.webp",
+      "depiction": "frasco"
+    },
+    "openfume-marque-repere-eau-de-cologne-fraicheur": {
+      "author": "scamark · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3564700569528",
+      "url": "https://images.openbeautyfacts.org/images/products/356/470/056/9528/front_fr.3.400.jpg",
+      "file": "openfume-marque-repere-eau-de-cologne-fraicheur.webp",
+      "depiction": "frasco"
+    },
+    "openfume-marque-repere-eau-de-cologne-lavande": {
+      "author": "scamark · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3564700569566",
+      "url": "https://images.openbeautyfacts.org/images/products/356/470/056/9566/front_fr.3.400.jpg",
+      "file": "openfume-marque-repere-eau-de-cologne-lavande.webp",
+      "depiction": "frasco"
+    },
+    "openfume-mont-saint-michel-eau-de-cologne-haute-tradition": {
+      "author": "kiliweb · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3050070000179",
+      "url": "https://images.openbeautyfacts.org/images/products/305/007/000/0179/front_fr.11.400.jpg",
+      "file": "openfume-mont-saint-michel-eau-de-cologne-haute-tradition.webp",
+      "depiction": "frasco"
+    },
+    "openfume-mont-st-michel-eau-de-cologne": {
+      "author": "captp · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3050070006454",
+      "url": "https://images.openbeautyfacts.org/images/products/305/007/000/6454/front_fr.16.400.jpg",
+      "file": "openfume-mont-st-michel-eau-de-cologne.webp",
+      "depiction": "frasco"
+    },
+    "openfume-tiffany-and-co-tiffany-and-co-eau-de-parfum-30ml": {
+      "author": "rdg · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3614222401919",
+      "url": "https://images.openbeautyfacts.org/images/products/361/422/240/1919/front_fr.7.400.jpg",
+      "file": "openfume-tiffany-and-co-tiffany-and-co-eau-de-parfum-30ml.webp",
+      "depiction": "embalagem"
+    },
+    "openfume-ulric-de-varens-udv-chic-issime-pour-elle": {
+      "author": "abishek · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3326240002473",
+      "url": "https://images.openbeautyfacts.org/images/products/332/624/000/2473/front_en.5.400.jpg",
+      "file": "openfume-ulric-de-varens-udv-chic-issime-pour-elle.webp",
+      "depiction": "embalagem"
+    },
+    "openfume-versace-eros-pour-homme": {
+      "author": "smoothie-app · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/8011003813858",
+      "url": "https://images.openbeautyfacts.org/images/products/801/100/381/3858/front_ro.3.400.jpg",
+      "file": "openfume-versace-eros-pour-homme.webp",
+      "depiction": "embalagem"
+    },
+    "openfume-widian-melogold": {
+      "author": "franzg · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/6291104736764",
+      "url": "https://images.openbeautyfacts.org/images/products/629/110/473/6764/front_de.3.400.jpg",
+      "file": "openfume-widian-melogold.webp",
+      "depiction": "embalagem"
+    },
+    "scento-armani-acqua-di-gio-eau-de-toilette": {
+      "author": "maddoxschmidlkofer · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3614273955546",
+      "url": "https://images.openbeautyfacts.org/images/products/361/427/395/5546/front_en.10.400.jpg",
+      "file": "scento-armani-acqua-di-gio-eau-de-toilette.webp",
+      "depiction": "embalagem"
+    },
+    "scento-calvin-klein-ck-one-toilette": {
+      "author": "Gonna Fly Now",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:CK_One.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/CK_One.jpg/500px-CK_One.jpg",
+      "file": "scento-calvin-klein-ck-one-toilette.webp",
+      "depiction": "frasco"
+    },
+    "scento-calvin-klein-euphoria-men": {
+      "author": "Arad",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ck-Euphoria_Men.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Ck-Euphoria_Men.jpg/500px-Ck-Euphoria_Men.jpg",
+      "file": "scento-calvin-klein-euphoria-men.webp",
+      "depiction": "frasco"
+    },
+    "scento-davidoff-cool-water-toilette": {
+      "author": "Bruce The Deus",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Davidoff_Cool_Water.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Davidoff_Cool_Water.jpg",
+      "file": "scento-davidoff-cool-water-toilette.webp",
+      "depiction": "frasco"
+    },
+    "scento-givenchy-linterdit": {
+      "author": "openfoodfacts-contributors · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3274872372146",
+      "url": "https://images.openbeautyfacts.org/images/products/327/487/237/2146/front_fr.9.400.jpg",
+      "file": "scento-givenchy-linterdit.webp",
+      "depiction": "embalagem"
+    },
+    "scento-guerlain-la-petite-robe-noire": {
+      "author": "moon-rabbit · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3346470114814",
+      "url": "https://images.openbeautyfacts.org/images/products/334/647/011/4814/front_fr.7.400.jpg",
+      "file": "scento-guerlain-la-petite-robe-noire.webp",
+      "depiction": "embalagem"
+    },
+    "scento-guerlain-mon-guerlain": {
+      "author": "rdg · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3346470131408",
+      "url": "https://images.openbeautyfacts.org/images/products/334/647/013/1408/front_fr.6.400.jpg",
+      "file": "scento-guerlain-mon-guerlain.webp",
+      "depiction": "embalagem"
+    },
+    "scento-hermes-terre-dhermes-eau-intense-vetiver": {
+      "author": "openfoodfacts-contributors · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3346131430741",
+      "url": "https://images.openbeautyfacts.org/images/products/334/613/143/0741/front_fr.3.400.jpg",
+      "file": "scento-hermes-terre-dhermes-eau-intense-vetiver.webp",
+      "depiction": "embalagem"
+    },
+    "scento-hermes-twilly-dhermes": {
+      "author": "openfoodfacts-contributors · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3346130010364",
+      "url": "https://images.openbeautyfacts.org/images/products/334/613/001/0364/front_en.17.400.jpg",
+      "file": "scento-hermes-twilly-dhermes.webp",
+      "depiction": "embalagem"
+    },
+    "scento-kenzo-flower-by-kenzo-parfum": {
+      "author": "teolemon · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3274872404175",
+      "url": "https://images.openbeautyfacts.org/images/products/327/487/240/4175/front_fr.3.400.jpg",
+      "file": "scento-kenzo-flower-by-kenzo-parfum.webp",
+      "depiction": "embalagem"
+    },
+    "scento-lattafa-khamrah-qahwa": {
+      "author": "qussai · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/6290360593661",
+      "url": "https://images.openbeautyfacts.org/images/products/629/036/059/3661/front_en.3.400.jpg",
+      "file": "scento-lattafa-khamrah-qahwa.webp",
+      "depiction": "embalagem"
+    },
+    "scento-le-labo-santal-33": {
+      "author": "The Honest Channel",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Le_Labo_Santal_33_in_a_50_milliliter_bottle.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Le_Labo_Santal_33_in_a_50_milliliter_bottle.jpg",
+      "file": "scento-le-labo-santal-33.webp",
+      "depiction": "frasco"
+    },
+    "scento-marc-jacobs-daisy-toilette": {
+      "author": "Mycatkins",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Daisy_by_Marc_Jacobs.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Daisy_by_Marc_Jacobs.jpg",
+      "file": "scento-marc-jacobs-daisy-toilette.webp",
+      "depiction": "frasco"
+    },
+    "scento-narciso-rodriguez-for-her-eau-de-parfum": {
+      "author": "1 nariz por Dênis Pagani",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Narciso_Rodriguez_for_Her_Eau_de_Parfum.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Narciso_Rodriguez_for_Her_Eau_de_Parfum.jpg/500px-Narciso_Rodriguez_for_Her_Eau_de_Parfum.jpg",
+      "file": "scento-narciso-rodriguez-for-her-eau-de-parfum.webp",
+      "depiction": "frasco"
+    },
+    "scento-narciso-rodriguez-narciso-poudree": {
+      "author": "franzg · Open Beauty Facts",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "Open Beauty Facts",
+      "sourceUrl": "https://world.openbeautyfacts.org/product/3423478840652",
+      "url": "https://images.openbeautyfacts.org/images/products/342/347/884/0652/front_de.3.400.jpg",
+      "file": "scento-narciso-rodriguez-narciso-poudree.webp",
+      "depiction": "embalagem"
+    },
+    "scento-rabanne-1-million-toilette": {
+      "author": "Jacek Halicki",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "Wikimedia Commons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2023_Woda_toaletowa_Paco_Rabanne_1_Million.jpg",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/2023_Woda_toaletowa_Paco_Rabanne_1_Million.jpg/500px-2023_Woda_toaletowa_Paco_Rabanne_1_Million.jpg",
+      "file": "scento-rabanne-1-million-toilette.webp",
+      "depiction": "frasco"
+    }
+  }
+}

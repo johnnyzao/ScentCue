@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Scent Cue">
+  <title>Scent Cue</title>
+  <defs>
+    <path id="strip" d="M-5 4V-38L0-47L5-38V4Q5 7 0 7Q-5 7-5 4Z"/>
+    <clipPath id="strip-clip"><use xlink:href="#strip"/></clipPath>
+  </defs>
+  <rect width="64" height="64" fill="#1C2328"/>
+  <g transform="translate(32 46) scale(.66)" stroke-linejoin="round">
+    <g transform="rotate(-24)">
+      <use xlink:href="#strip" fill="#F0F2F1"/>
+      <rect x="-6" y="-48" width="12" height="17" fill="#BBC9CB" clip-path="url(#strip-clip)"/>
+      <use xlink:href="#strip" fill="none" stroke="#1C2328" stroke-width="2.1"/>
+    </g>
+    <g transform="rotate(24)">
+      <use xlink:href="#strip" fill="#F0F2F1"/>
+      <rect x="-6" y="-48" width="12" height="17" fill="#A7BEC7" clip-path="url(#strip-clip)"/>
+      <use xlink:href="#strip" fill="none" stroke="#1C2328" stroke-width="2.1"/>
+    </g>
+    <use xlink:href="#strip" fill="#F0F2F1"/>
+    <rect x="-6" y="-48" width="12" height="17" fill="#35545F" clip-path="url(#strip-clip)"/>
+    <use xlink:href="#strip" fill="none" stroke="#1C2328" stroke-width="2.1"/>
+  </g>
+</svg>

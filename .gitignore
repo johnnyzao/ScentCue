@@ -1,0 +1,13 @@
+# Local previews and generated artifacts
+.artifacts/
+
+# Python
+**/__pycache__/
+*.py[cod]
+
+# Gradle
+**/.gradle/
+
+# OS
+.DS_Store
+Thumbs.db

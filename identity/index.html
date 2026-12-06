@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scent Cue · Identidade</title>
+<link rel="icon" href="assets/brand/scent-cue/curva-night.svg" type="image/svg+xml" data-symbol-theme>
+<link rel="stylesheet" href="assets/brand/acorde/palette.css">
+<link rel="stylesheet" href="assets/brand/fonts/typography.css">
+<style>
+/* VOICE elegante e calmo, como um balcão de perfumaria bem arrumado
+   IDEIA um frasco de perfume que deixa a luz desenhar uma curva no vidro
+   PICTURE a marca Curva de vidro sobre a superfície da montra
+   COLOUR Aço e ardósia · dois modos com os mesmos papéis
+   TYPE Newsreader Medium na marca e nos títulos, Manrope na interface
+   LAYOUT símbolo e nome no topo, depois secções no fundo do tema */
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font-text);overflow-x:clip}
+h1,h2,h3{font-family:var(--font-title);font-optical-sizing:auto;font-weight:var(--title-weight);letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:22px}
+p{margin:0;max-width:66ch}
+a{color:var(--action)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto;display:grid;gap:28px}
+.lead{color:var(--muted);font-size:17px}
+.small{font-size:13px;color:var(--muted)}
+nav.scroll{position:sticky;top:0;z-index:5;display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
+nav.scroll a{flex:none;padding:10px 14px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+nav.scroll a:hover{background:var(--surface)}
+@media(max-width:900px){nav.scroll{position:static}}
+
+/* Primeiro ecrã */
+.hero{background:radial-gradient(ellipse at 30% 0%,var(--shelf),var(--surface) 72%);color:var(--ink);padding:clamp(24px,4.6vw,58px) max(5vw,16px) clamp(29px,5vw,64px);overflow:hidden}
+.hero .wrap{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px 32px}
+.hero-meta{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.hero-meta>span{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.theme-switch{display:flex;gap:2px;padding:3px;background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.theme-switch button{font:700 13px var(--font-text);color:var(--ink);border:1px solid transparent;border-radius:5px;background:none;padding:7px 12px;cursor:pointer}
+.theme-switch button[aria-pressed=true]{background:var(--action);color:var(--on-action)}
+.theme-switch button:hover:not([aria-pressed=true]){background:var(--surface)}
+.hero h1{display:flex;align-items:center;gap:clamp(5px,1.3vw,16px);font-size:clamp(43px,9vw,131px);letter-spacing:-.04em;white-space:nowrap;margin-top:8px}
+.hero h1 img{display:block;width:clamp(49px,9.5vw,128px);height:auto;flex:none}
+.hero .sig{font-family:var(--font-title);font-weight:var(--title-weight);font-size:clamp(22px,2.6vw,30px);line-height:1.2}
+.hero .sig span{display:block;font-family:var(--font-text);font-size:16px;opacity:.8;margin-top:8px}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr}}
+
+/* Marca */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:12px;align-content:start}
+.sizes{display:flex;flex-wrap:wrap;align-items:end;gap:20px;min-height:136px}
+.sizes figure{margin:0;display:grid;justify-items:center;gap:6px}
+.chao{border-radius:14px;padding:18px;display:flex;align-items:center;gap:14px;min-height:96px}
+.chao b{font:var(--title-weight) clamp(27px,4.6vw,36px)/1 var(--font-title);letter-spacing:-.03em}
+.c-papel{background:var(--day-canvas);color:var(--day-ink);border:1px solid var(--day-line)}
+.c-noite{background:var(--night-canvas);color:var(--night-ink);border:1px solid var(--night-line)}
+.c-prateleira{background:var(--shelf);color:var(--ink)}
+
+/* Paleta */
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px}
+.sw div{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--field)}
+.sw i{display:block;height:82px}
+.sw p{padding:12px 14px;font-size:14px}
+.sw b{display:block;font-size:16px}
+.sw code{font-size:13px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:700;font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.chip i{width:18px;height:18px;border-radius:6px;border:1px solid var(--line);flex:none}
+.scroll{overflow-x:auto}
+
+/* Tipografia */
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.spec .big{font:var(--title-weight) clamp(46px,7vw,84px)/1 var(--font-title);letter-spacing:-.03em}
+.spec .bigs{font:600 clamp(40px,6vw,64px)/1 var(--font-text);letter-spacing:-.02em}
+
+/* Sistema */
+.seg{display:flex;align-items:center;gap:10px;font-weight:700}
+.seg svg{flex:none}
+.glifo{flex:none;display:block}
+.tb{display:grid;place-items:center;border:2px solid transparent;font-family:var(--font-text);font-weight:750;line-height:1}
+.tb.t-S{background:var(--tier-s);color:var(--on-tier-s)}
+.tb.t-A{background:var(--tier-a);color:var(--on-tier-a)}
+.tb.t-B{background:var(--tier-b);color:var(--on-tier-b)}
+.tb.t-C{border-color:var(--tier-edge);color:var(--ink)}
+.tb.t-D{border-style:dashed;border-color:var(--tier-edge);color:var(--muted)}
+
+/* Componentes */
+.component-lab{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--surface)}
+.component-lab iframe{display:block;width:100%;height:clamp(580px,82vh,840px);border:0}
+.component-links{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px}
+
+/* Montra */
+.montra{background:var(--surface)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;align-items:start}
+.card{background:var(--field);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:16px}
+.card header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+.card h3{font-size:28px}
+.casa{color:var(--muted);font-weight:600;grid-column:1}
+.badge{grid-row:1/3;grid-column:2;width:48px;height:48px;border-radius:14px;font-size:24px}
+.meta .fam-n{display:inline-flex;align-items:center;gap:6px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--muted)}
+.estado{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)}
+.notas{display:grid;gap:8px}
+.nota{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:baseline;font-size:15px}
+.nota b{display:flex;align-items:center;gap:8px;font-size:13px}
+.nota b i{width:8px;height:22px;border-radius:2px 2px 4px 4px;clip-path:polygon(0 18%,50% 0,100% 18%,100% 100%,0 100%)}
+.acordes{display:grid;gap:6px}
+.ac{display:grid;grid-template-columns:112px minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.ac>span{display:flex;align-items:center;gap:6px}
+.ac div{height:12px;border-radius:6px;background:var(--surface)}
+.ac div i{display:block;height:100%;border-radius:6px}
+.preco{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.preco span{display:block;font-size:13px;color:var(--muted)}
+.preco b{font-size:19px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dupe{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;background:var(--surface);border-radius:14px;padding:12px 14px;font-size:14px}
+.dupe strong{font:750 23px/1 var(--font-text);font-variant-numeric:tabular-nums;color:var(--action)}
+
+/* Regras */
+.regras{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.regras ul{margin:0;padding-left:20px;display:grid;gap:8px}
+footer{border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-meta"><span>Identidade · Aço e ardósia</span><div class="theme-switch" role="group" aria-label="Modo de cor">
+      <button type="button" data-color-theme="light" aria-pressed="false">Dia</button>
+      <button type="button" data-color-theme="dark" aria-pressed="true">Noite</button>
+    </div></div>
+    <h1><img src="assets/brand/scent-cue/curva-night.svg" width="128" height="128" alt="" data-symbol-theme><span>Scent Cue</span></h1>
+    <p class="sig" lang="en">Your perfume collection</p>
+  </div>
+</header>
+
+<nav class="scroll" aria-label="Secções">
+  <a href="#marca">Marca</a><a href="#paleta">Paleta</a><a href="#tipografia">Tipografia</a><a href="#montra">Montra</a><a href="#componentes">Componentes</a><a href="#regras">Regras</a><a href="#creditos">Créditos</a>
+</nav>
+
+<main>
+<section class="band" id="marca" aria-labelledby="marca-t">
+  <div class="wrap">
+    <h2 id="marca-t">Curva de vidro</h2>
+    <p class="lead">O símbolo aprovado é um frasco de perfume de ombros facetados, com uma curva de luz recortada no vidro. O recorte permanece transparente nas duas versões em Aço e ardósia.</p>
+    <div class="grid3">
+      <div class="tile">
+        <h3>Símbolo</h3>
+        <div class="sizes" id="tamanhos"></div>
+        <p class="small">Desenhado numa grelha de 64 px. Em tamanho pequeno, a tampa e o gargalo identificam o frasco.</p>
+        <p class="small"><a href="../.artifacts/preview-scent-cue-logo/index.html#facetas-curva">Ver a proposta aprovada</a></p>
+      </div>
+      <div class="tile">
+        <h3>Fundos aprovados</h3>
+        <div class="chao c-papel"><img src="assets/brand/scent-cue/curva-day.svg" width="56" height="56" alt=""><b>Scent Cue</b></div>
+        <div class="chao c-noite"><img src="assets/brand/scent-cue/curva-night.svg" width="56" height="56" alt=""><b>Scent Cue</b></div>
+        <div class="chao c-prateleira"><img src="assets/brand/scent-cue/curva-night.svg" width="56" height="56" alt="" data-symbol-theme><b>Scent Cue</b></div>
+      </div>
+      <div class="tile">
+        <h3>Nome e voz</h3>
+        <p><b>Scent Cue</b><br><span lang="en">Your perfume collection</span></p>
+        <p class="small">Usar maiúscula inicial nas duas palavras, no logótipo e em texto. A voz é de quem percebe de perfumes e fala como um amigo ao balcão, com nomes de notas certos, preços claros e sem exageros.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="paleta" aria-labelledby="paleta-t" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2 id="paleta-t">Aço e ardósia</h2>
+    <p class="lead">Os mesmos sete papéis de cor da app, nos modos Dia e Noite. A prateleira tem o seu próprio tom e o acento fica reservado às ações e à seleção.</p>
+    <div class="sw" id="marcaCores"></div>
+    <h3>Papéis de interface</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>Papel</th><th>Dia</th><th>Noite</th><th>Uso</th></tr></thead>
+      <tbody id="papeis"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band" id="tipografia" aria-labelledby="tipo-t" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2 id="tipo-t">Newsreader na marca, Manrope na interface.</h2>
+    <div class="spec">
+      <div class="tile"><div class="big">Scent Cue</div><p><b>Newsreader Medium</b> · logótipo e títulos. Peso 500 e adaptação ao tamanho ótico.</p></div>
+      <div class="tile"><div class="bigs">3,30 €/ml</div><p><b>Manrope</b> · texto, navegação, filtros, notas e preços. Pesos 400 a 800, com algarismos tabulares nas colunas.</p></div>
+    </div>
+    <p class="small">Escala: 13 px rótulos · 16 px texto · 22 a 28 px nomes nos cards · 32 a 52 px títulos de ecrã.</p>
+  </div>
+</section>
+
+<section class="band montra" id="montra" aria-labelledby="montra-t" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2 id="montra-t">Na montra, cada frasco mostra o que é, quanto vale e com quem se parece.</h2>
+    <div class="cards" id="cards"></div>
+    <p class="small">Dados de exemplo: preços aproximados e percentagens de acordes ilustrativas.</p>
+  </div>
+</section>
+
+<section class="band" id="componentes" aria-labelledby="componentes-t" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2 id="componentes-t">Componentes partilhados</h2>
+    <p class="lead">Experimenta os controlos em Dia e Noite. Na mesa de motion podes repetir, pausar, abrandar e recuar cada gesto. Mais abaixo estão a validação, os menus e os estados de espera.</p>
+    <div class="component-lab">
+      <iframe src="../.artifacts/preview-identity-components/index.html" title="Bancada interativa dos componentes de Scent Cue" loading="lazy"></iframe>
+    </div>
+    <p class="component-links"><a href="../.artifacts/preview-identity-components/index.html" target="_blank" rel="noopener">Abrir bancada em ecrã inteiro</a><a href="COMPONENTS.md">Consultar o guia dos componentes</a></p>
+  </div>
+</section>
+
+<section class="band" id="regras" aria-labelledby="regras-t" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2 id="regras-t">Da marca ao ecrã.</h2>
+    <div class="regras">
+      <div class="tile"><h3>Fazer</h3><ul>
+        <li>Usar o acento de aço para a ação principal e a seleção. Reservar as restantes cores para classificar famílias e segmentos.</li>
+        <li>Mostrar o segmento com forma e nome, a família com glifo e nome, o tier com letra e preenchimento e o estado com palavra.</li>
+        <li>Preço total e preço por ml lado a lado, sempre com a moeda.</li>
+      </ul></div>
+      <div class="tile"><h3>Evitar</h3><ul>
+        <li>Fotografias de frascos como fundo de texto.</li>
+        <li>Dourado, preto brilhante e outros clichés de luxo.</li>
+        <li>Cor como único sinal de segmento, família ou tier.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" id="creditos" aria-labelledby="cred-t">
+  <div class="wrap">
+    <h2 id="cred-t" style="font-size:28px">Créditos</h2>
+    <p class="small">Newsreader por Production Type e Manrope por Mikhail Sharanda, ambas sob a SIL Open Font License, em <code>assets/brand/fonts/</code>. Nomes de perfumes e casas usados como dados de exemplo.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const papeis = [
+    ['canvas','Fundo','Página e campos'],
+    ['stage','Montra','Plano atrás dos frascos'],
+    ['shelf','Prateleira','Plano de apoio'],
+    ['accent','Acento','Ação, seleção e foco'],
+    ['ink','Texto','Leitura principal'],
+    ['muted','Texto secundário','Rótulos e detalhe'],
+    ['line','Linha','Separadores e contornos']
+  ];
+  const root = document.documentElement;
+  const vars = getComputedStyle(root);
+  const color = (mode,role) => vars.getPropertyValue(`--${mode}-${role}`).trim();
+  const symbol = theme => `assets/brand/scent-cue/curva-${theme === 'light' ? 'day' : 'night'}.svg`;
+  const switches = [...document.querySelectorAll('[data-color-theme]')];
+  const setTheme = theme => {
+    root.dataset.theme = theme;
+    for (const button of switches) button.setAttribute('aria-pressed',String(button.dataset.colorTheme === theme));
+    for (const element of document.querySelectorAll('[data-symbol-theme]')) {
+      element.setAttribute(element.tagName === 'LINK' ? 'href' : 'src', symbol(theme));
+    }
+    const mode = theme === 'light' ? 'day' : 'night';
+    document.getElementById('marcaCores').innerHTML = papeis.map(([k,n,u]) => {
+      const h = color(mode,k);
+      return `<div><i aria-hidden="true" style="background:${h}"></i><p><b>${n}</b><code>${h}</code><br>${u}</p></div>`;
+    }).join('');
+  };
+  switches.forEach(button => button.addEventListener('click',() => setTheme(button.dataset.colorTheme)));
+  setTheme(root.dataset.theme);
+  const chip = h => `<span class="chip"><i style="background:${h}"></i><code>${h}</code></span>`;
+  document.getElementById('papeis').innerHTML = papeis.map(([k,p,u]) =>
+    `<tr><th scope="row">${p}</th><td>${chip(color('day',k))}</td><td>${chip(color('night',k))}</td><td>${u}</td></tr>`).join('');
+
+  const forma = {
+    nicho: '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M11 2L20 11L11 20L2 11Z" fill="var(--seg-nicho)"/></svg>',
+    designer: '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="9" fill="var(--seg-designer)"/></svg>',
+    arabe: '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M3 20V11Q3 4 11 2Q19 4 19 11V20Z" fill="var(--seg-arabe)"/></svg>'
+  };
+  /* Glifos das famílias numa grelha de 16 px. Ficam sempre ao lado do nome. */
+  const traco = 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"';
+  const glifos = {
+    citrico: '<path d="M8 15 2.4 4.4A12 12 0 0 1 13.6 4.4Z"/>',
+    aromatico: `<path ${traco} d="M8 15V2M8 6.5 4.5 3.8M8 6.5l3.5-2.7M8 11 4 8M8 11l4-3"/>`,
+    floral: '<circle cx="8" cy="4.2" r="3.2"/><circle cx="11.8" cy="8" r="3.2"/><circle cx="8" cy="11.8" r="3.2"/><circle cx="4.2" cy="8" r="3.2"/>',
+    aquatico: `<path ${traco} d="M1.5 5.5c2-2 4.5-2 6.5 0s4.5 2 6.5 0M1.5 11c2-2 4.5-2 6.5 0s4.5 2 6.5 0"/>`,
+    chipre: '<circle cx="8" cy="4.8" r="3.1"/><circle cx="4.6" cy="11.2" r="3.1"/><circle cx="11.4" cy="11.2" r="3.1"/>',
+    amadeirado: '<path d="M8 1.5 14.2 11.5H1.8Z"/><rect x="6.9" y="10.5" width="2.2" height="4.5" rx=".6"/>',
+    ambar: '<path d="M4.8 2.2h6.4L15 8l-3.8 5.8H4.8L1 8Z"/>',
+    gourmand: '<rect x="1.5" y="1.5" width="5.9" height="5.9" rx="1.3"/><rect x="8.6" y="1.5" width="5.9" height="5.9" rx="1.3"/><rect x="1.5" y="8.6" width="5.9" height="5.9" rx="1.3"/><rect x="8.6" y="8.6" width="5.9" height="5.9" rx="1.3"/>'
+  };
+  const glifo = (k,s = 16) => `<svg class="glifo" width="${s}" height="${s}" viewBox="0 0 16 16" fill="currentColor" style="color:var(--fam-${k})" aria-hidden="true" focusable="false">${glifos[k]}</svg>`;
+  const fams = [['Cítrico','citrico'],['Aromático','aromatico'],['Floral','floral'],['Aquático','aquatico'],['Chipre','chipre'],['Amadeirado','amadeirado'],['Âmbar','ambar'],['Gourmand','gourmand']];
+  const famNome = Object.fromEntries(fams.map(([n,k]) => [k,n]));
+
+  const tiers = [['S','Assinatura, comprava outra vez sem pensar'],['A','Excelente, uso com frequência'],['B','Bom, depende da ocasião'],['C','Correto, sem chama'],['D','Não é para mim']];
+  const tierNome = Object.fromEntries(tiers.map(([t,d]) => [t,d.split(',')[0]]));
+
+  const perfumes = [
+    {nome:'Aventus', casa:'Creed · 2010', seg:'nicho', segN:'Nicho', tier:'S', estado:'Na lista de desejos', fam:'Chipre frutado', famK:'chipre',
+     conc:'EDP · 100 ml', notas:[['Saída','var(--note-top)','Ananás, bergamota, groselha preta, maçã'],['Coração','var(--note-heart)','Bétula, patchouli, jasmim, rosa'],['Fundo','var(--note-base)','Almíscar, musgo de carvalho, âmbar cinzento, baunilha']],
+     acordes:[['chipre',100],['amadeirado',72],['citrico',58],['ambar',40]],
+     preco:[['Preço','330 €'],['Por ml','3,30 €'],['Alerta','< 260 €']]},
+    {nome:'Club de Nuit Intense Man', casa:'Armaf · 2015', seg:'arabe', segN:'Árabe', tier:'A', estado:'Na coleção · 70 ml restantes', fam:'Chipre frutado', famK:'chipre',
+     conc:'EDT · 105 ml', notas:[['Saída','var(--note-top)','Limão, ananás, bergamota, groselha preta, maçã'],['Coração','var(--note-heart)','Bétula, jasmim, rosa'],['Fundo','var(--note-base)','Almíscar, âmbar cinzento, patchouli, baunilha']],
+     acordes:[['chipre',100],['amadeirado',86],['citrico',64],['ambar',36]],
+     preco:[['Pago','35 €'],['Por ml','0,33 €'],['Usos','42']],
+     dupe:{de:'Aventus', sem:'86%', poup:'poupa 295 € face ao original'}}
+  ];
+  document.getElementById('cards').innerHTML = perfumes.map(p => `
+    <article class="card">
+      <header>
+        <h3>${p.nome}</h3>
+        <span class="casa">${p.casa}</span>
+        <span class="badge tb t-${p.tier}" role="img" aria-label="Tier ${p.tier}, ${tierNome[p.tier].toLowerCase()}">${p.tier}</span>
+      </header>
+      <div class="meta"><span class="seg">${forma[p.seg]}${p.segN}</span><span class="fam-n">${glifo(p.famK,14)}${p.fam}</span><span>${p.conc}</span><span class="estado">${p.estado}</span></div>
+      ${p.dupe ? `<div class="dupe"><strong>${p.dupe.sem}</strong><span>Semelhança com <b>${p.dupe.de}</b><br>${p.dupe.poup}</span></div>` : ''}
+      <div class="notas">${p.notas.map(([c,h,t]) => `<div class="nota"><b><i style="background:${h}"></i>${c}</b><span>${t}</span></div>`).join('')}</div>
+      <div class="acordes">${p.acordes.map(([k,v]) => `<div class="ac"><span>${glifo(k,14)}${famNome[k]}</span><div role="img" aria-label="${v}%"><i style="width:${v}%;background:var(--fam-${k})"></i></div></div>`).join('')}</div>
+      <div class="preco">${p.preco.map(([l,v]) => `<div><span>${l}</span><b>${v}</b></div>`).join('')}</div>
+    </article>`).join('');
+
+  document.getElementById('tamanhos').innerHTML = [16,24,32,64,112].map(s =>
+    `<figure><img src="${symbol(root.dataset.theme)}" width="${s}" height="${s}" alt="Símbolo a ${s} px" data-symbol-theme><figcaption class="small">${s}</figcaption></figure>`).join('');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+const scentCueName = 'Scent Cue';

@@ -1,0 +1,18 @@
+/* Tipografia Scent Cue · Newsreader Medium para marca e títulos, Manrope para a interface. */
+@font-face {
+  font-family: "Newsreader";
+  src: url("newsreader.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manrope";
+  src: url("manrope.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --font-title: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-text: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --title-weight: 500;
+}

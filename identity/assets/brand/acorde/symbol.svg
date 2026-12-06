@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Scent Cue">
+  <title>Scent Cue</title>
+  <defs>
+    <path id="tira" d="M-5 4V-38L0-47L5-38V4Q5 7 0 7Q-5 7-5 4Z"/>
+    <clipPath id="corte"><use href="#tira"/></clipPath>
+  </defs>
+  <g transform="translate(32 56)" stroke-linejoin="round">
+    <g transform="rotate(-24)">
+      <use href="#tira" fill="#F0F2F1"/>
+      <rect x="-6" y="-48" width="12" height="17" fill="#BBC9CB" clip-path="url(#corte)"/>
+      <use href="#tira" fill="none" stroke="#1C2328" stroke-width="2.4"/>
+    </g>
+    <g transform="rotate(24)">
+      <use href="#tira" fill="#F0F2F1"/>
+      <rect x="-6" y="-48" width="12" height="17" fill="#A7BEC7" clip-path="url(#corte)"/>
+      <use href="#tira" fill="none" stroke="#1C2328" stroke-width="2.4"/>
+    </g>
+    <g>
+      <use href="#tira" fill="#F0F2F1"/>
+      <rect x="-6" y="-48" width="12" height="17" fill="#35545F" clip-path="url(#corte)"/>
+      <use href="#tira" fill="none" stroke="#1C2328" stroke-width="2.4"/>
+    </g>
+  </g>
+</svg>
