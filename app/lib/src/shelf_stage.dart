@@ -1,6 +1,10 @@
+import 'locale.dart';
+import 'atelier.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'bottle_viewer.dart';
+import 'bottle_photo.dart';
 import 'collection_entry.dart';
 import 'motion_cues.dart';
 import 'steel_theme.dart';
@@ -53,7 +57,10 @@ class ShelfStage extends StatelessWidget {
                       top: 13,
                       left: 13,
                       child: Text(
-                        'PRATELEIRA ${_number(row + 1)}',
+                        context.t(
+                          'PRATELEIRA ${_number(row + 1)}',
+                          'SHELF ${_number(row + 1)}',
+                        ),
                         style: indexLabel(
                           palette.dark ? palette.ink : palette.accent,
                         ),
@@ -64,6 +71,7 @@ class ShelfStage extends StatelessWidget {
                       right: 0,
                       left: 0,
                       child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           for (final entry in entries)
                             SizedBox(
@@ -86,6 +94,7 @@ class ShelfStage extends StatelessWidget {
               ),
             ),
             Row(
+              mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 for (final (i, entry) in entries.indexed)
@@ -106,6 +115,13 @@ class ShelfStage extends StatelessWidget {
       },
     );
   }
+}
+
+String _initial(CollectionEntry entry) {
+  final text = entry.house.trim().isEmpty
+      ? entry.name.trim()
+      : entry.house.trim();
+  return text.isEmpty ? '' : text.characters.first.toUpperCase();
 }
 
 class _ShelfBottleTarget extends StatefulWidget {
@@ -172,10 +188,56 @@ class _ShelfBottleTargetState extends State<_ShelfBottleTarget>
     final palette = SteelPalette.of(context);
     final entry = widget.entry;
     final asset = entry.fragrance?.assetId;
-    final hero = Hero(
-      tag: entry.id,
-      child: BottlePicture(assetId: asset, bottlePhoto: entry.fragrance?.photo),
-    );
+    final photo = entry.fragrance?.photo;
+    final hero = photo?.depiction == PhotoDepiction.bottle
+        ? Padding(
+            padding: const EdgeInsets.fromLTRB(11, 10, 11, 8),
+            child: PerfumeArch(entry.fragrance!, tag: entry.id),
+          )
+        : asset != null
+        ? Hero(
+            tag: entry.id,
+            child: BottlePicture(assetId: asset),
+          )
+        : Padding(
+            padding: const EdgeInsets.fromLTRB(9, 12, 9, 6),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: palette.canvas,
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(100),
+                ),
+                border: Border.all(color: palette.shelf),
+              ),
+              child: Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(10),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Column(
+                      children: [
+                        Text(
+                          _initial(entry),
+                          style: editorial(
+                            palette.accent,
+                            54,
+                          ).copyWith(fontStyle: FontStyle.italic),
+                        ),
+                        SizedBox(
+                          width: 32,
+                          child: Divider(color: palette.shelf),
+                        ),
+                        Text(
+                          context.t('Sem fotografia', 'No photograph'),
+                          style: TextStyle(color: palette.muted, fontSize: 12),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
     return Semantics(
       selected: widget.selected,
       child: TextButton(
@@ -220,7 +282,12 @@ class _ShelfBottleTargetState extends State<_ShelfBottleTarget>
                 child: child,
               ),
             ),
-            Semantics(label: 'Abrir frasco de ${entry.name}'),
+            Semantics(
+              label: context.t(
+                'Abrir frasco de ${entry.name}',
+                'Open ${entry.name}',
+              ),
+            ),
           ],
         ),
       ),
@@ -264,22 +331,31 @@ class _ShelfCaption extends StatelessWidget {
               const SizedBox(height: 5),
               Text(
                 entry.name,
-                style: const TextStyle(
-                  fontSize: 15,
-                  height: 1.2,
-                  fontWeight: FontWeight.w800,
-                ),
+                style: !entry.example
+                    ? editorial(palette.ink, 24)
+                    : const TextStyle(
+                        fontSize: 15,
+                        height: 1.2,
+                        fontWeight: FontWeight.w800,
+                      ),
               ),
               const SizedBox(height: 5),
               Text(
                 [
-                  if (volume != null) '$volume ml',
-                  if (entry.example) 'Exemplo',
-                  if (entry.fragrance?.hasBottlePicture != true) 'Sem foto',
+                  if (volume != null)
+                    '${context.english ? volume : volume.toString().replaceAll('.', ',')} ml',
+                  if (entry.kind == 'sample') context.t('Amostra', 'Sample'),
+                  if (entry.kind == 'decant') 'Decant',
+                  if (entry.example) context.t('Exemplo', 'Example'),
+                  if (entry.fragrance?.assetId != null &&
+                      entry.fragrance?.photo == null)
+                    context.t('Estudo 3D', '3D study'),
+                  if (!entry.example && entry.strength.isNotEmpty)
+                    entry.strength,
                   if (!entry.example &&
                       entry.fragrance?.hasBottlePicture == true &&
                       volume == null)
-                    'Sem volume',
+                    context.t('Sem volume', 'No volume'),
                 ].join(' · '),
                 style: TextStyle(fontSize: 11, color: palette.muted),
               ),
@@ -291,7 +367,7 @@ class _ShelfCaption extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.only(top: 6),
                   child: Text(
-                    'Selecionado',
+                    context.t('Selecionado', 'Selected'),
                     style: TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w800,

@@ -194,6 +194,14 @@ def safe_scento_url(value):
     return value
 
 
+def add_reviewed_notes(items):
+    for item in items:
+        if item['id'] == 'openfume-chanel-coco-mademoiselle' and item.get('concentration') == 'EDP':
+            item['notes'] = ['Laranja','Jasmim','Rosa','Patchouli','Vetiver']
+            item['pyramid'] = {'top':['Laranja'],'heart':['Jasmim','Rosa'],'base':['Patchouli','Vetiver']}
+            item['noteSource'] = 'https://www.chanel.com/pt/perfumes/p/116420/coco-mademoiselle-eau-de-parfum-vaporizador/'
+
+
 def build(scento_dir, openfume_index):
     houses_path = scento_dir / "houses.csv"
     perfumes_path = scento_dir / "perfumes.jsonl"
@@ -308,10 +316,11 @@ def build(scento_dir, openfume_index):
     )]
     if len({item["id"] for item in items}) != len(items):
         raise ValueError("Duplicate catalogue IDs")
+    add_reviewed_notes(items)
     used = {item["brand"] for item in items}
     return {
         "schema": 1,
-        "version": "2026-12-06",
+        "version": "2026-12-11",
         "sources": {
             "Scento": {
                 "revision": SCENTO_REV, "license": "CC BY 4.0", "read": len(scento),

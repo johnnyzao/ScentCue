@@ -1,0 +1,33 @@
+project_id = "scent-cue"
+
+[db]
+major_version = 17
+
+[db.seed]
+enabled = false
+
+[auth]
+enable_signup = true
+enable_anonymous_sign_ins = true
+
+[auth.email]
+enable_signup = true
+enable_confirmations = true
+
+[functions.store-purchase]
+verify_jwt = false
+
+[functions.delete-account]
+verify_jwt = false
+
+[functions.apple-store-events]
+verify_jwt = false
+
+[functions.google-store-events]
+verify_jwt = false
+
+[functions.price-jobs]
+verify_jwt = false
+
+[functions.reconcile-purchases]
+verify_jwt = false

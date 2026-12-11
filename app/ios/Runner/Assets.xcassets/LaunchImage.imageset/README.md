@@ -1,5 +1,3 @@
-# Launch Screen Assets
+# Ecrã de arranque Scent Cue
 
-You can customize the launch screen with your own desired assets by replacing the image files in this directory.
-
-You can also do it by opening your Flutter project's Xcode project with `open ios/Runner.xcworkspace`, selecting `Runner/Assets.xcassets` in the Project Navigator and dropping in the desired images.
+Curva de vidro 03B em Dia e Noite. A cor de fundo está em LaunchCanvas. Para gerar os PNGs a partir dos SVG aprovados, corre `node docs/release/build_store_assets.cjs --native` na raiz do repositório.

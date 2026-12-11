@@ -1,0 +1,17 @@
+{
+  "mode": "production",
+  "controllerName": "",
+  "controllerAddress": "",
+  "supportEmail": "",
+  "effectiveDate": "",
+  "backendOrigin": "",
+  "publishableKey": "",
+  "pt-PT": {
+    "providers": "",
+    "retention": ""
+  },
+  "en": {
+    "providers": "",
+    "retention": ""
+  }
+}

@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 
 import 'bottle_photo.dart';
 import 'fragrance.dart';
+import 'note_names.dart';
 
 const arabianPerfumery = 'Perfumaria árabe';
 const unclassifiedSegment = 'Por classificar';
@@ -113,6 +114,19 @@ class OfflineCatalogue {
               item.country ?? '',
               if (item.arabian) arabianPerfumery,
               item.concentration,
+              switch (item.concentration) {
+                'EDP' => 'eau de parfum',
+                'EDT' => 'eau de toilette',
+                'EDC' => 'eau de cologne',
+                _ => '',
+              },
+              if (item.arabian) 'arabian',
+              if (item.segment == 'Nicho') 'niche',
+              for (final note in item.notes) ...[
+                note,
+                noteName(note, false),
+                noteName(note, true),
+              ],
               if (item.year != null) '${item.year}',
             ].join(' '),
           ),
@@ -193,8 +207,10 @@ class OfflineCatalogue {
             _ => model?.pyramid,
           },
           year: row['year'] as int?,
-          source: row['source'] as String?,
-          sourceUrl: row['url'] as String?,
+          source: row['noteSource'] == null
+              ? row['source'] as String?
+              : 'Chanel · Openfume',
+          sourceUrl: (row['noteSource'] ?? row['url']) as String?,
         ),
       );
     }
@@ -210,9 +226,16 @@ class OfflineCatalogue {
   List<Fragrance> search(
     String query, {
     CatalogueFilters filters = noCatalogueFilters,
+    Set<String> include = const {},
+    Set<String> avoid = const {},
   }) {
     final key = catalogueKey(query);
-    if (key.isEmpty && filters == noCatalogueFilters) return perfumes;
+    if (key.isEmpty &&
+        filters == noCatalogueFilters &&
+        include.isEmpty &&
+        avoid.isEmpty) {
+      return perfumes;
+    }
     final terms = key.isEmpty ? const <String>[] : key.split(' ');
     final exact = <Fragrance>[], starts = <Fragrance>[], other = <Fragrance>[];
     for (final record in _search) {
@@ -229,6 +252,14 @@ class OfflineCatalogue {
         continue;
       }
       if (!terms.every(record.text.contains)) continue;
+      if (include.isNotEmpty || avoid.isNotEmpty) {
+        final notes = item.notes.map((s) => noteName(s, false)).toSet();
+        if (notes.isEmpty ||
+            !notes.containsAll(include) ||
+            notes.any(avoid.contains)) {
+          continue;
+        }
+      }
       if (record.name == key || record.house == key) {
         exact.add(item);
       } else if (key.isNotEmpty && record.name.startsWith(key)) {

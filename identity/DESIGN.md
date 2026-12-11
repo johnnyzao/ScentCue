@@ -72,7 +72,7 @@ Os tiers usam uma escala de tinta em vez de cores: quanto mais cheio, mais alto.
 
 ## Typography
 
-**Newsreader Medium** (500) é a fonte do logótipo e dos títulos, com tamanho ótico ajustado à escala. **Manrope** mantém a interface legível, da navegação e filtros aos preços, volumes, notas e rótulos. Usar algarismos tabulares em valores comparáveis. [Estudo tipográfico](../.artifacts/preview-scent-cue-type/index.html)
+**Newsreader Medium** (500) é a fonte do logótipo e dos títulos, com tamanho ótico ajustado à escala. **Manrope** mantém a interface legível, da navegação e filtros aos preços, volumes, notas e rótulos. Usar algarismos tabulares em valores comparáveis. [Estudo tipográfico](preview-scent-cue-type/index.html)
 
 ## Brand
 
@@ -84,7 +84,7 @@ Os tiers usam uma escala de tinta em vez de cores: quanto mais cheio, mais alto.
 
 ## Motion
 
-Na app, a **Prova em papel** só aparece enquanto a coleção está a ser lida. A gota toca na mouillette e a mancha revela as três camadas. Assim que os dados chegam, a montra substitui o papel. Este gesto de carregamento é independente do símbolo. [Estudos de carregamento](../.artifacts/preview-loading/index.html)
+Na app, a **Prova em papel** só aparece enquanto a coleção está a ser lida. A gota toca na mouillette e a mancha revela as três camadas. Assim que os dados chegam, a montra substitui o papel. Este gesto de carregamento é independente do símbolo. [Estudos de carregamento](preview-loading/index.html)
 
 ## Sistema
 

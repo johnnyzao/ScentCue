@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paletas da coleção de perfumes</title>
+  <style>
+    :root { color-scheme:light dark; --font-size-base:16px; }
+    body { margin:0; background:light-dark(#f8f7f3,#1b1d1a); color:light-dark(#242722,#eeeee6); font:1rem/1.5 system-ui,sans-serif; }
+    main { width:min(calc(100% - 2rem),68rem); margin:clamp(2rem,7vw,5rem) auto; }
+    h1 { margin:0 0 2rem; font:500 clamp(1.9rem,5vw,3rem)/1.12 Georgia,serif; }
+    h3,p { margin:0; }
+    .text-small { font-size:.8125rem; }
+    .text-muted { color:light-dark(#585b50,#bdc1b4); }
+    .color-band { outline:1px solid light-dark(#24272218,#eeeee622); outline-offset:-1px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Paletas da coleção de perfumes</h1>
+<div id="acorde-palette-study" aria-label="Comparação de três paletas para a coleção de perfumes">
+  <style>
+    #acorde-palette-study .palette-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr)); gap:calc(var(--font-size-base) * 1.25); }
+    #acorde-palette-study .palette { min-width:0; display:grid; align-content:start; gap:calc(var(--font-size-base) * .75); }
+    #acorde-palette-study h3 { font-weight:500; }
+    #acorde-palette-study .palette-caption { margin-top:calc(var(--font-size-base) * .25); }
+    #acorde-palette-study figure { margin:0; display:grid; gap:calc(var(--font-size-base) * .3); }
+    #acorde-palette-study .color-band { display:grid; grid-template-columns:5fr 3fr 2fr 1.35fr; height:36px; overflow:hidden; border-radius:4px; }
+    #acorde-palette-study .color-band span { background:var(--sample); }
+    #acorde-palette-study dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:calc(var(--font-size-base) * .25) calc(var(--font-size-base) * .5); margin:0; }
+    #acorde-palette-study dl div { display:grid; grid-template-columns:auto 1fr; align-items:baseline; gap:4px; }
+    #acorde-palette-study dt, #acorde-palette-study dd { margin:0; }
+    #acorde-palette-study dd { white-space:nowrap; }
+    @media (min-width:397px) and (max-width:720px) { #acorde-palette-study dl div { grid-template-columns:1fr; gap:0; } }
+  </style>
+  <div class="palette-options">
+    <section class="palette" aria-labelledby="pal-olive">
+      <header><h3 id="pal-olive">Calcário e oliva</h3><p class="palette-caption text-small text-muted">Quente e discreta · recomendada</p></header>
+      <figure>
+        <figcaption class="text-small">Dia</figcaption>
+        <div class="color-band" aria-hidden="true"><span style="--sample:#F4F2EB"></span><span style="--sample:#E5E5DC"></span><span style="--sample:#C9CABC"></span><span style="--sample:#505D43"></span></div>
+        <dl class="text-small"><div><dt>Fundo</dt><dd>#F4F2EB</dd></div><div><dt>Montra</dt><dd>#E5E5DC</dd></div><div><dt>Prateleira</dt><dd>#C9CABC</dd></div><div><dt>Acento</dt><dd>#505D43</dd></div></dl>
+      </figure>
+      <figure>
+        <figcaption class="text-small">Noite</figcaption>
+        <div class="color-band" aria-hidden="true"><span style="--sample:#222520"></span><span style="--sample:#353932"></span><span style="--sample:#4C5044"></span><span style="--sample:#B4BD9D"></span></div>
+        <dl class="text-small"><div><dt>Fundo</dt><dd>#222520</dd></div><div><dt>Montra</dt><dd>#353932</dd></div><div><dt>Prateleira</dt><dd>#4C5044</dd></div><div><dt>Acento</dt><dd>#B4BD9D</dd></div></dl>
+      </figure>
+    </section>
+    <section class="palette" aria-labelledby="pal-steel">
+      <header><h3 id="pal-steel">Aço e ardósia</h3><p class="palette-caption text-small text-muted">Fria e arquitetónica</p></header>
+      <figure>
+        <figcaption class="text-small">Dia</figcaption>
+        <div class="color-band" aria-hidden="true"><span style="--sample:#F0F2F1"></span><span style="--sample:#E1E6E7"></span><span style="--sample:#BBC9CB"></span><span style="--sample:#35545F"></span></div>
+        <dl class="text-small"><div><dt>Fundo</dt><dd>#F0F2F1</dd></div><div><dt>Montra</dt><dd>#E1E6E7</dd></div><div><dt>Prateleira</dt><dd>#BBC9CB</dd></div><div><dt>Acento</dt><dd>#35545F</dd></div></dl>
+      </figure>
+      <figure>
+        <figcaption class="text-small">Noite</figcaption>
+        <div class="color-band" aria-hidden="true"><span style="--sample:#1C2328"></span><span style="--sample:#2C3A42"></span><span style="--sample:#485A62"></span><span style="--sample:#A7BEC7"></span></div>
+        <dl class="text-small"><div><dt>Fundo</dt><dd>#1C2328</dd></div><div><dt>Montra</dt><dd>#2C3A42</dd></div><div><dt>Prateleira</dt><dd>#485A62</dd></div><div><dt>Acento</dt><dd>#A7BEC7</dd></div></dl>
+      </figure>
+    </section>
+    <section class="palette" aria-labelledby="pal-garnet">
+      <header><h3 id="pal-garnet">Argila e grená</h3><p class="palette-caption text-small text-muted">Mais íntima e editorial</p></header>
+      <figure>
+        <figcaption class="text-small">Dia</figcaption>
+        <div class="color-band" aria-hidden="true"><span style="--sample:#F4EFEB"></span><span style="--sample:#E8DEDA"></span><span style="--sample:#CDBBB2"></span><span style="--sample:#673A43"></span></div>
+        <dl class="text-small"><div><dt>Fundo</dt><dd>#F4EFEB</dd></div><div><dt>Montra</dt><dd>#E8DEDA</dd></div><div><dt>Prateleira</dt><dd>#CDBBB2</dd></div><div><dt>Acento</dt><dd>#673A43</dd></div></dl>
+      </figure>
+      <figure>
+        <figcaption class="text-small">Noite</figcaption>
+        <div class="color-band" aria-hidden="true"><span style="--sample:#251F22"></span><span style="--sample:#393037"></span><span style="--sample:#514047"></span><span style="--sample:#CEA6AF"></span></div>
+        <dl class="text-small"><div><dt>Fundo</dt><dd>#251F22</dd></div><div><dt>Montra</dt><dd>#393037</dd></div><div><dt>Prateleira</dt><dd>#514047</dd></div><div><dt>Acento</dt><dd>#CEA6AF</dd></div></dl>
+      </figure>
+    </section>
+  </div>
+</div>
+
+  </main>
+</body>
+</html>

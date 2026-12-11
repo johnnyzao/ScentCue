@@ -1,0 +1,206 @@
+{
+  "pt-PT": {
+    "languageName": "Português",
+    "skip": "Saltar para o conteúdo",
+    "navLabel": "Informação sobre o Scent Cue",
+    "preview": "Versão de preparação. Os contactos e o tratamento de dados serão confirmados antes da publicação.",
+    "contactUnavailable": "O contacto de apoio será indicado antes da publicação.",
+    "footer": "Apoio e informação da app",
+    "contactLabel": "Escrever ao apoio",
+    "home": {
+      "file": "index.html",
+      "label": "Informação",
+      "title": "Apoio e informação",
+      "intro": "Encontra ajuda para gerir a tua coleção, recuperar o Pro ou eliminar a conta do Scent Cue.",
+      "sections": []
+    },
+    "support": {
+      "file": "suporte.html",
+      "label": "Apoio",
+      "title": "Como podemos ajudar?",
+      "intro": "Escolhe o assunto e vê o que podes fazer.",
+      "sections": [
+        ["Mudei de telemóvel", "Se tiveres conta e usares a sincronização, inicia sessão no novo telemóvel com o mesmo email. Sem conta, usa a cópia JSON que exportaste e escolhe a opção de restauro. Um CSV serve para consultar os teus dados noutras aplicações."],
+        ["Já comprei o Pro", "Na loja original, confirma que estás a usar a conta Apple ou Google da compra e usa a opção de restauro na app. Para usar a mesma compra no outro sistema, liga-a à tua conta no Scent Cue. Contacta o apoio se a compra já estiver ligada a outra conta."],
+        ["O preço ou o perfume na loja não corresponde", "Envia o nome do perfume, concentração, volume e ligação da oferta. Os preços e o stock podem mudar. Confirma o preço final e os portes na loja antes de encomendar."],
+        ["Preciso de ajuda com os meus dados", "Podes exportar a coleção na app. Se quiseres eliminar a conta, usa a página de eliminação ou inicia o pedido na app. Ao contactar o apoio, indica o sistema e a versão da app. Nunca envies a palavra-passe ou o conteúdo da tua coleção se uma descrição chegar."]
+      ]
+    },
+    "privacy": {
+      "file": "privacidade.html",
+      "label": "Privacidade",
+      "title": "Política de privacidade",
+      "intro": "Aqui podes saber que dados são tratados quando usas o Scent Cue e como exercer os teus direitos.",
+      "sections": [
+        ["Coleção no dispositivo", "Podes usar a coleção e o diário sem conta. Os exemplares, desejos, impressões e usos ficam no dispositivo, exceto quando decides sincronizá-los ou exportá-los. A app guarda as tuas definições. Uma cópia exportada fica sob o teu controlo."],
+        ["Conta e sincronização", "Se criares conta, usamos o email e um identificador para verificar o acesso e manter a sessão. Se ativares a sincronização, guardamos os dados da coleção associados à tua conta para disponibilizá-los nos teus dispositivos. A autenticação, o alojamento de dados e o envio de emails operacionais são assegurados pelos prestadores indicados abaixo."],
+        ["Compras", "A Apple ou a Google processa o pagamento segundo as respetivas políticas. Usamos a referência da compra, o produto e o estado da transação para validar, restaurar e reconhecer o Pro. O Scent Cue não recebe os dados do teu cartão. A ligação do Pro entre sistemas exige uma conta no Scent Cue."],
+        ["Ofertas e alertas", "Quando disponíveis, as ofertas são apresentadas para o mercado escolhido. Para acompanhar preços, tratamos a variante, a condição escolhida, o mercado e o identificador necessário para entregar o alerta. Se autorizares notificações, tratamos o identificador de entrega da instalação. Podes retirar a permissão nas definições do dispositivo. Ao abrir uma loja externa, aplicam-se as condições dessa loja. As ofertas com ligações de afiliado são identificadas."],
+        ["Finalidades e bases", "Tratamos os dados necessários para prestar o serviço que pediste, incluindo sincronização, compra e alertas. Tratamos dados técnicos estritamente necessários que sustentam a segurança e a prevenção de abuso no nosso interesse legítimo. Conservamos dados estritamente necessários a obrigações legais quando aplicável. O envio opcional de notificações respeita a permissão que deres no sistema."],
+        ["Acesso, eliminação e cópias", "Podes consultar, corrigir, exportar e eliminar dados na app. Podes iniciar a eliminação da conta na app ou na página indicada abaixo. O pedido abrange a conta, dados sincronizados e alertas associados. Depois elimina, se quiseres, as cópias guardadas no dispositivo e os ficheiros exportados. A Apple e a Google gerem os dados de pagamento que detêm."],
+        ["Os teus direitos", "Podes pedir acesso, retificação, eliminação, limitação ou portabilidade e opor-te ao tratamento quando aplicável. Podes também retirar consentimento quando o tratamento depender dele. Contacta-nos pelo meio indicado abaixo. Tens direito a apresentar reclamação à autoridade de controlo competente, incluindo a Comissão Nacional de Proteção de Dados em Portugal."]
+      ]
+    },
+    "terms": {
+      "file": "termos.html",
+      "label": "Termos",
+      "title": "Termos de utilização",
+      "intro": "Estes termos explicam como funciona a app e como podes gerir a tua compra.",
+      "sections": [
+        ["Conta e coleção", "Podes registar perfumes e usar a coleção local sem conta. Usa um email ao qual tenhas acesso se quiseres sincronizar ou ligar o Pro entre sistemas. Guarda uma cópia antes de apagar dados ou mudar de dispositivo."],
+        ["Scent Cue Pro", "O Pro é desbloqueado com uma compra única. O preço que pagas é o apresentado pela loja antes de confirmares. A loja original gere a compra e os pedidos de reembolso. Podes restaurar na loja original e ligar a compra à tua conta opcional. Aplicam-se os direitos obrigatórios do consumidor."],
+        ["Ofertas das perfumarias", "O Scent Cue apresenta ofertas das lojas abrangidas, quando disponíveis. A compra de um perfume é concluída na loja escolhida. O vendedor responde pelo preço final, pagamento, entrega, devolução e apoio da encomenda."],
+        ["Notas e comparações", "O catálogo reúne fontes identificadas e pode estar incompleto. Encontrar notas em comum ajuda a explorar perfumes. Experimenta no teu ritmo e consulta o vendedor sobre a versão e os ingredientes."],
+        ["Utilização aceitável", "Respeita as condições das fontes e das lojas ao reutilizares conteúdo. Mantém as credenciais privadas e usa a tua própria conta. Se identificares um erro de catálogo ou utilização indevida de conteúdo, envia-nos a referência."]
+      ]
+    },
+    "licenses": {
+      "file": "licencas.html",
+      "label": "Licenças",
+      "title": "Fontes e licenças",
+      "intro": "Consulta as fontes do catálogo e descarrega a base de dados distribuída com a app.",
+      "sections": [
+        ["Base de dados derivada", "O catálogo combina dados do Openfume e do Scento. A base derivada é disponibilizada sob ODbL 1.0, com as atribuições indicadas no aviso. A base contém apenas o catálogo distribuído."],
+        ["Imagens", "As fotografias têm atribuição por ficheiro. O manifesto identifica o autor, a fonte, a licença e se mostra o frasco ou a embalagem. As imagens dos estudos visuais na app são apresentadas separadamente das fotografias."],
+        ["Tipografia", "Newsreader e Manrope são distribuídas sob a SIL Open Font License 1.1."]
+      ]
+    },
+    "delete": {
+      "file": "eliminar-conta.html",
+      "label": "Eliminar conta",
+      "title": "Eliminar a tua conta",
+      "intro": "Podes pedir a eliminação da conta Scent Cue diretamente nesta página. Este pedido é irreversível.",
+      "sections": [
+        ["O que acontece", "A conta, a coleção sincronizada e os alertas associados são eliminados. A compra Pro vinculada deixa de estar acessível através desta conta. Consulta a política de privacidade sobre cópias de segurança e registos que têm de ser conservados."],
+        ["Antes de eliminar", "Exporta a coleção na app se quiseres guardar uma cópia. Para apagar registos guardados apenas no dispositivo ou um ficheiro exportado, elimina-os separadamente. A Apple e a Google continuam a gerir as compras efetuadas nas respetivas lojas."],
+        ["Se perdeste o acesso", "Inicia a recuperação de palavra-passe na app ou contacta o apoio para saber como podemos confirmar a tua identidade. Nunca envies a palavra-passe ao apoio."]
+      ],
+      "form": {
+        "heading": "Confirma a tua identidade",
+        "email": "Email da conta",
+        "password": "Palavra-passe",
+        "confirm": "Quero eliminar a minha conta e os seus dados.",
+        "submit": "Eliminar conta e dados",
+        "unavailable": "O pedido pela web ainda não está disponível.",
+        "pending": "A processar o pedido…",
+        "success": "A tua conta e os dados associados foram eliminados.",
+        "loginError": "Não foi possível iniciar sessão. Confirma os dados da conta ou recupera a palavra-passe na app.",
+        "again": "Não foi possível confirmar a eliminação. Tenta novamente ou contacta o apoio."
+      }
+    },
+    "links": {
+      "privacyAuthority": "Comissão Nacional de Proteção de Dados",
+      "catalogue": "Descarregar o catálogo (JSON comprimido)",
+      "notice": "Consultar aviso e atribuições do catálogo",
+      "photos": "Consultar créditos das fotografias (JSON)",
+      "effective": "Em vigor desde",
+      "operator": "Responsável pelo tratamento",
+      "provider": "Prestadores e transferências",
+      "retention": "Prazos de conservação e cópias de segurança",
+      "termsOperator": "Responsável pelo serviço",
+      "termsContact": "Dados de contacto"
+    }
+  },
+  "en": {
+    "languageName": "English",
+    "skip": "Skip to content",
+    "navLabel": "About Scent Cue",
+    "preview": "Pre-release information. Contact details and data handling will be confirmed before publication.",
+    "contactUnavailable": "Support contact details will be added before publication.",
+    "footer": "App support and information",
+    "contactLabel": "Email support",
+    "home": {
+      "file": "index.html",
+      "label": "Information",
+      "title": "Support and information",
+      "intro": "Find help with your collection, restoring Pro or deleting your Scent Cue account.",
+      "sections": []
+    },
+    "support": {
+      "file": "support.html",
+      "label": "Support",
+      "title": "How can we help?",
+      "intro": "Choose a topic to find the steps you can take.",
+      "sections": [
+        ["I changed phones", "If you have an account and use sync, sign in with the same email address on the new phone. If you use the app without an account, restore the JSON backup you exported. Use CSV to read your data in other apps."],
+        ["I already bought Pro", "Make sure you’re using the Apple or Google account you paid with and use the restore option on the original platform. To use the same purchase on the other platform, link it to your Scent Cue account. Contact support if it’s already linked to another account."],
+        ["The retailer shows a different price or fragrance", "Send the fragrance name, concentration, size and link to the offer. Price and availability can change. Check the final price and delivery with the retailer before placing an order."],
+        ["I need help with my data", "You can export your collection in the app. You can delete your account on the deletion page or start the request in the app. When contacting support, include your operating system and app version. Keep your password private and share a description of the issue when that’s enough."]
+      ]
+    },
+    "privacy": {
+      "file": "privacy.html",
+      "label": "Privacy",
+      "title": "Privacy policy",
+      "intro": "Learn what we process when you use Scent Cue and how to exercise your rights.",
+      "sections": [
+        ["Your collection on your device", "You can use the collection and diary without creating an account. Bottles, wishlist entries, impressions and wear history stay on the device unless you choose to sync or export them. The app saves your settings. You control any copies you export."],
+        ["Account and sync", "If you create an account, we use your email address and an identifier to verify your access and keep you signed in. If you enable sync, we store collection data under your account so you can access it on your devices. The providers listed below supply authentication, data hosting and service emails."],
+        ["Purchases", "Apple or Google processes payment under its own policies. We use the purchase reference, product and transaction status to validate, restore and recognise Pro. Scent Cue does not receive your card details. Linking Pro across platforms requires a Scent Cue account."],
+        ["Offers and alerts", "Where available, offers match the market you select. To follow prices, we process the variant, alert criteria, market and the identifier needed to deliver the alert. If you allow notifications, we process the installation’s delivery identifier. You can withdraw permission in device settings. When you visit an external retailer, its own policies apply. Affiliate offers are labelled."],
+        ["Purposes and legal bases", "We process data needed to deliver the services you request, including sync, purchases and alerts. We process essential technical data in our legitimate interest in security and abuse prevention. We keep data required to meet legal obligations where applicable. Optional notification delivery follows the permission you grant on your device."],
+        ["Access, deletion and copies", "You can view, correct, export and delete data in the app. Start account deletion in the app or use the page linked below. The request covers your account, synced data and associated alerts. You can then remove copies stored on your device and any exported files. Apple and Google manage the payment data they hold."],
+        ["Your rights", "You can request access, correction, erasure, restriction or portability and object to processing where applicable. You can withdraw consent where it is the basis for processing. Contact us using the details below. You may lodge a complaint with the relevant supervisory authority, including Portugal’s Comissão Nacional de Proteção de Dados."]
+      ]
+    },
+    "terms": {
+      "file": "terms.html",
+      "label": "Terms",
+      "title": "Terms of use",
+      "intro": "These terms explain how the app works and how to manage your purchase.",
+      "sections": [
+        ["Account and collection", "You can log fragrances and use the local collection without an account. Use an email address you control if you want to sync or link Pro across platforms. Export a copy before clearing your data or switching devices."],
+        ["Scent Cue Pro", "Pro is a one-time purchase. Your store shows the price before you confirm. The original store handles the purchase and refund requests. Restore in the original store, then link the purchase to your optional account. Your statutory consumer rights apply."],
+        ["Retailer offers", "Scent Cue displays offers from covered retailers where available. You complete fragrance purchases with the retailer you choose. The retailer handles the final price, payment, delivery, returns and help with your order."],
+        ["Notes and comparisons", "The catalogue cites its sources and may be incomplete. Shared notes can help you explore fragrances. Sample at your own pace and check versions and ingredients with the seller."],
+        ["Acceptable use", "Follow source and retailer terms when reusing content. Keep your credentials private and use your own account. If you spot a catalogue mistake or misuse of content, tell us where it appears."]
+      ]
+    },
+    "licenses": {
+      "file": "licenses.html",
+      "label": "Licences",
+      "title": "Sources and licences",
+      "intro": "See where the catalogue comes from and download the database distributed with the app.",
+      "sections": [
+        ["Derived database", "The catalogue combines Openfume and Scento data. The derived database is available under ODbL 1.0 with the attribution listed in the notice. This database contains only the distributed catalogue."],
+        ["Images", "Each photograph has its own credit. The manifest identifies the author, source, licence and whether the image depicts a bottle or packaging. The app labels visual studies separately from photographs."],
+        ["Typefaces", "Newsreader and Manrope are distributed under the SIL Open Font License 1.1."]
+      ]
+    },
+    "delete": {
+      "file": "delete-account.html",
+      "label": "Delete account",
+      "title": "Delete your account",
+      "intro": "You can request deletion of your Scent Cue account on this page. Deletion is permanent.",
+      "sections": [
+        ["What happens", "We delete your account, synced collection and associated alerts. You lose access to the linked Pro purchase through this account. See the privacy policy for information about backups and records we need to keep."],
+        ["Before you delete", "Export your collection in the app if you want to keep a copy. Delete any device-only records or exports separately if needed. Apple and Google continue to manage purchases made on their respective stores."],
+        ["If you’ve lost access", "Start password recovery in the app or contact support to find out how we can verify your identity. Keep your password private."]
+      ],
+      "form": {
+        "heading": "Confirm your identity",
+        "email": "Account email",
+        "password": "Password",
+        "confirm": "Delete my account and its data.",
+        "submit": "Delete account and data",
+        "unavailable": "Online account deletion is currently unavailable.",
+        "pending": "Processing your request…",
+        "success": "Your account and associated data were deleted.",
+        "loginError": "We couldn’t sign you in. Check your account details or use password recovery in the app.",
+        "again": "We couldn’t confirm deletion. Try again or contact support."
+      }
+    },
+    "links": {
+      "privacyAuthority": "Portuguese Data Protection Authority",
+      "catalogue": "Download the catalogue (compressed JSON)",
+      "notice": "Read the catalogue notice and attribution",
+      "photos": "Read photo credits (JSON)",
+      "effective": "Effective date",
+      "operator": "Data controller",
+      "provider": "Providers and transfers",
+      "retention": "Retention periods and backups",
+      "termsOperator": "Service operator",
+      "termsContact": "Contact details"
+    }
+  }
+}

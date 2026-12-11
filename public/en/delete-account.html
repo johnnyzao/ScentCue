@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Delete your account · Scent Cue</title>
+  <link rel="icon" href="../assets/curva-day.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/site.css">
+  <link rel="alternate" hreflang="pt-PT" href="../pt-PT/eliminar-conta.html">
+  <script src="../assets/delete-account.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="masthead">
+    <div class="frame masthead-row">
+      <a href="index.html" class="brand"><img src="../assets/curva-day.svg" alt="" width="34" height="34"><span>Scent Cue</span></a>
+      <a class="language" href="../pt-PT/eliminar-conta.html" lang="pt-PT" hreflang="pt-PT">Português</a>
+    </div>
+    <nav class="frame" aria-label="About Scent Cue"><a href="index.html">Information</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="licenses.html">Licences</a><a href="delete-account.html" aria-current="page">Delete account</a></nav>
+  </header>
+  <main id="content" class="frame">
+    <aside class="preview">Pre-release information. Contact details and data handling will be confirmed before publication.</aside>
+    <article>
+      <h1>Delete your account</h1>
+      <p class="intro">You can request deletion of your Scent Cue account on this page. Deletion is permanent.</p>
+      <section><h2>What happens</h2><p>We delete your account, synced collection and associated alerts. You lose access to the linked Pro purchase through this account. See the privacy policy for information about backups and records we need to keep.</p></section><section><h2>Before you delete</h2><p>Export your collection in the app if you want to keep a copy. Delete any device-only records or exports separately if needed. Apple and Google continue to manage purchases made on their respective stores.</p></section><section><h2>If you’ve lost access</h2><p>Start password recovery in the app or contact support to find out how we can verify your identity. Keep your password private.</p></section>
+<section class="request">
+<h2>Confirm your identity</h2>
+<p id="unavailable">Online account deletion is currently unavailable.</p>
+<form id="delete-form" method="post" hidden data-pending="Processing your request…" data-success="Your account and associated data were deleted." data-again="We couldn’t confirm deletion. Try again or contact support." data-login-error="We couldn’t sign you in. Check your account details or use password recovery in the app."
+      data-backend=""
+      data-key="">
+  <fieldset>
+    <div><label for="email">Account email</label>
+    <input id="email" type="email" autocomplete="username" required maxlength="254"></div>
+    <div><label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required maxlength="128"></div>
+    <label class="confirmation"><input id="confirm" type="checkbox" required> Delete my account and its data.</label>
+    <button type="submit">Delete account and data</button>
+  </fieldset>
+</form>
+<p id="request-status" tabindex="-1" role="status" aria-live="polite"></p>
+</section>
+<p><a href="privacy.html">Privacy</a></p><p>Support contact details will be added before publication.</p>
+    </article>
+  </main>
+  <footer class="frame">App support and information · Scent Cue</footer>
+</body>
+</html>

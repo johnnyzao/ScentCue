@@ -1,0 +1,13 @@
+{
+  "SUPABASE_URL":"",
+  "SUPABASE_PUBLISHABLE_KEY":"",
+  "SCENT_SITE":"",
+  "SCENT_PRODUCT":"scent_cue_pro",
+  "SCENT_OFFERS":false,
+  "SCENT_PUSH":false,
+  "SCENT_SALES":false,
+  "SCENT_FIREBASE_KEY":"",
+  "SCENT_FIREBASE_APP":"",
+  "SCENT_FIREBASE_SENDER":"",
+  "SCENT_FIREBASE_PROJECT":""
+}

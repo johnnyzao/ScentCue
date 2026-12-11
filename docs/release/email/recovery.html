@@ -1,0 +1,23 @@
+{{ if eq .Data.locale "pt-PT" }}
+<!doctype html>
+<html lang="pt-PT">
+<meta charset="utf-8">
+<title>Recupera o acesso · Scent Cue</title>
+<h1>Recupera o acesso à tua conta</h1>
+<p>Introduz este código na app Scent Cue para escolheres uma nova palavra-passe.</p>
+<p><strong>{{ .Token }}</strong></p>
+<p>Se não fizeste este pedido, podes ignorar este email. A tua palavra-passe mantém-se.</p>
+<p>Scent Cue</p>
+</html>
+{{ else }}
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Reset your password · Scent Cue</title>
+<h1>Reset your password</h1>
+<p>Enter this code in Scent Cue to choose a new password.</p>
+<p><strong>{{ .Token }}</strong></p>
+<p>If you didn’t request a reset, you can ignore this email. Your password stays the same.</p>
+<p>Scent Cue</p>
+</html>
+{{ end }}

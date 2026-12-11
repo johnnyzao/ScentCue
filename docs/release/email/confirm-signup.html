@@ -1,0 +1,23 @@
+{{ if eq .Data.locale "pt-PT" }}
+<!doctype html>
+<html lang="pt-PT">
+<meta charset="utf-8">
+<title>Confirma o teu email · Scent Cue</title>
+<h1>Confirma o teu email</h1>
+<p>Confirma este endereço para acabares de criar a tua conta Scent Cue.</p>
+<p><a href="{{ .ConfirmationURL }}">Confirmar email</a></p>
+<p>Se não criaste uma conta, podes ignorar este email.</p>
+<p>Scent Cue</p>
+</html>
+{{ else }}
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Verify your email · Scent Cue</title>
+<h1>Verify your email</h1>
+<p>Verify this address to finish setting up your Scent Cue account.</p>
+<p><a href="{{ .ConfirmationURL }}">Verify email</a></p>
+<p>If you didn’t create an account, you can ignore this email.</p>
+<p>Scent Cue</p>
+</html>
+{{ end }}

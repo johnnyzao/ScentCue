@@ -265,6 +265,7 @@ def package(plan_file, staging, reviewed_file, output):
     assets = output / "photos"
     assets.mkdir(parents=True, exist_ok=True)
     manifest = {}
+    previous = read(ASSETS / 'photos.json')['photos'] if (ASSETS / 'photos.json').exists() else {}
     for bottle, depiction in sorted(reviewed.items()):
         row = records[bottle]
         if re.fullmatch(r"[a-z0-9][a-z0-9-]*", bottle) is None:
@@ -277,6 +278,9 @@ def package(plan_file, staging, reviewed_file, output):
         manifest[bottle] = {
             k: row[k] for k in ("author", "license", "licenseUrl", "source", "sourceUrl", "url")
         } | {"file": name, "depiction": depiction}
+        old = previous.get(bottle, {})
+        if old.get('rightsReview') or old.get('url') != row['url']:
+            manifest[bottle]['rightsReview'] = True
     (output / "photos.json").write_text(
         json.dumps({"schema": 1, "photos": manifest}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8",
     )

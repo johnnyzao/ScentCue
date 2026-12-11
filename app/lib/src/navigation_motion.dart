@@ -1,3 +1,5 @@
+import 'locale.dart';
+
 import 'dart:math' as math;
 import 'dart:ui' as ui show Gradient, lerpDouble;
 
@@ -50,7 +52,7 @@ class ScentCueTabMotion {
     final travel = flight * flight * (3 - 2 * flight);
     return Offset(
       ui.lerpDouble(_origin.dx, _target.toDouble(), travel)!,
-      _origin.dy * (1 - travel) - 10 * math.sin(math.pi * travel),
+      _origin.dy * (1 - travel) - 15 * math.sin(math.pi * travel),
     );
   }
 
@@ -84,15 +86,39 @@ class ScentCueTabMotion {
     );
   }
 
-  Offset get panelOffset {
-    final remaining = 1 - motionEase(_t, 0, .67);
-    return Offset(_direction * 27 * remaining, 9 * remaining);
+  // The old pane retreats first, the new one settles as the spark lands.
+  // Capture all three poses when a tap interrupts an in-flight transition.
+  final _starts = [
+    (dx: 0.0, opacity: 1.0),
+    (dx: 0.0, opacity: 0.0),
+    (dx: 0.0, opacity: 0.0),
+  ];
+  ({double dx, double opacity}) pose(int tab) {
+    final active = tab == _target;
+    final start = _starts[tab];
+    final travel = motionEase(_t, 0, .67);
+    final fade = active ? motionEase(_t, 0, .63) : motionEase(_t, 0, .55);
+    return (
+      dx: ui.lerpDouble(start.dx, active ? 0 : -_direction, travel)!,
+      opacity: ui.lerpDouble(start.opacity, active ? 1 : 0, fade)!,
+    );
   }
 
-  double get panelOpacity => .70 + .30 * motionEase(_t, 0, .63);
+  Offset offsetFor(int tab) {
+    final remaining = pose(tab).dx;
+    return Offset(27 * remaining, 9 * remaining.abs());
+  }
+
+  Offset get panelOffset => offsetFor(_target);
+  double get panelOpacity => pose(_target).opacity;
 
   void select(int next) {
     if (next == _target) return;
+    final current = List.generate(3, pose);
+    _starts.setAll(0, current);
+    if (_starts[next].opacity == 0) {
+      _starts[next] = (dx: next > _target ? 1.0 : -1.0, opacity: .70);
+    }
     _origin = head;
     _originPill = _pill;
     _carryGlow = glow;
@@ -105,6 +131,46 @@ class ScentCueTabMotion {
   }
 
   void dispose() => clock.dispose();
+}
+
+class TabCurtain extends StatelessWidget {
+  const TabCurtain({
+    super.key,
+    required this.motion,
+    required this.index,
+    required this.child,
+  });
+  final ScentCueTabMotion motion;
+  final int index;
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => AnimatedBuilder(
+    animation: motion.clock,
+    child: child,
+    builder: (c, body) {
+      final pose = motion.pose(index);
+      final active = motion.target == index;
+      return Offstage(
+        offstage: !active && pose.opacity == 0,
+        child: IgnorePointer(
+          ignoring: !active,
+          child: ExcludeSemantics(
+            excluding: !active,
+            child: Transform.translate(
+              offset: motion.offsetFor(index),
+              child: Opacity(
+                opacity: active
+                    ? pose.opacity
+                    : pose.opacity * (1 - motion.panelOpacity),
+                alwaysIncludeSemantics: active,
+                child: body,
+              ),
+            ),
+          ),
+        ),
+      );
+    },
+  );
 }
 
 class ScentCueNavigationBar extends StatelessWidget {
@@ -177,7 +243,10 @@ class ScentCueNavigationBar extends StatelessWidget {
               destinations: [
                 for (final (index, tab) in _tabs.indexed)
                   NavigationDestination(
-                    label: tab.label,
+                    label: context.t(
+                      tab.label,
+                      const ['Shelf', 'Explore', 'Wishlist'][index],
+                    ),
                     icon: AnimatedBuilder(
                       animation: motion.clock,
                       builder: (context, _) {
@@ -245,12 +314,12 @@ class _TrailPainter extends CustomPainter {
       );
       canvas.drawRRect(
         shape,
-        Paint()..color = ink.withValues(alpha: .18 * pill.opacity),
+        Paint()..color = ink.withValues(alpha: .10 * pill.opacity),
       );
       canvas.drawRRect(
         shape,
         Paint()
-          ..color = ink.withValues(alpha: .24 * pill.opacity)
+          ..color = ink.withValues(alpha: .42 * pill.opacity)
           ..style = PaintingStyle.stroke,
       );
     }
@@ -269,11 +338,39 @@ class _TrailPainter extends CustomPainter {
       );
     }
 
+    // The two sprays leave the centre clear so the icon remains readable.
+    final burst = motionPhase(t, .48, .99);
+    if (burst > 0 && burst < 1) {
+      final center = project(Offset(motion.target.toDouble(), 0));
+      final fade = math.sin(math.pi * burst);
+      for (final sign in [-1, 1]) {
+        for (var i = 0; i < 4; i++) {
+          final angle = (i - 1.6) * .36;
+          final radius =
+              14 + (18 + i * 2) * Curves.easeOutCubic.transform(burst);
+          final tip =
+              center +
+              Offset(
+                sign * radius * math.cos(angle),
+                radius * math.sin(angle) - burst * 3,
+              );
+          final paint = Paint()
+            ..color = ink.withValues(alpha: fade * .95)
+            ..strokeCap = StrokeCap.round
+            ..strokeWidth = 1.4;
+          canvas.drawLine(
+            tip,
+            tip + Offset(sign * fade * (i.isEven ? 5 : 2), fade * angle * 3),
+            paint,
+          );
+        }
+      }
+    }
     final strength = motion.glow;
     if (strength < .005) return;
     final head = project(motion.head);
     final end = motion._flight;
-    final start = math.max(0.0, end - .29 * (1 - motionPhase(t, .57, .78)));
+    final start = math.max(0.0, end - .4 * (1 - motionPhase(t, .57, .78)));
     final tail = project(motion._point(start));
     if ((head - tail).distance > .2) {
       final path = Path()..moveTo(tail.dx, tail.dy);
@@ -286,29 +383,46 @@ class _TrailPainter extends CustomPainter {
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeCap = StrokeCap.round
-          ..strokeWidth = 5
+          ..strokeWidth = 9
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3)
-          ..color = ink.withValues(alpha: .42 * strength),
+          ..color = ink.withValues(alpha: .56 * strength),
       );
       canvas.drawPath(
         path,
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeCap = StrokeCap.round
-          ..strokeWidth = 1.45
+          ..strokeWidth = 2.45
           ..shader = ui.Gradient.linear(tail, head, [
             ink.withValues(alpha: .04 * strength),
             ink.withValues(alpha: strength),
           ]),
       );
     }
+    final gold = palette.dark
+        ? const Color(0xffffd990)
+        : const Color(0xffc77716);
     canvas.drawCircle(
       head,
-      2.45,
+      13,
+      Paint()
+        ..shader = ui.Gradient.radial(head, 13, [
+          gold.withValues(alpha: strength),
+          gold.withValues(alpha: 0),
+        ]),
+    );
+    canvas.drawCircle(
+      head,
+      4.1,
       Paint()
         ..color = (palette.dark ? palette.ink : ink).withValues(
           alpha: strength,
         ),
+    );
+    canvas.drawCircle(
+      head,
+      2.4,
+      Paint()..color = Colors.white.withValues(alpha: strength),
     );
   }
 

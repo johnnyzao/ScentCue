@@ -1,0 +1,26 @@
+{
+  "pt-PT": {
+    "name": "Scent Cue",
+    "appleSubtitle": "A tua coleção de perfumes",
+    "applePromotionalText": "Escolhe o perfume de hoje, regista o que experimentaste e compara o que queres descobrir. A tua coleção, contigo.",
+    "appleKeywords": "fragrancia,olfativo,amostras,decants,notas,diario,desejos,comparar,frasco,perfumaria",
+    "googleShortDescription": "Organiza a tua coleção, regista o que usas e compara perfumes",
+    "description": "Reúne os teus perfumes e a memória de cada experiência numa prateleira pessoal. Guarda os teus frascos e amostras, regista o que já testaste e descobre formas de voltar a usar os teus favoritos.\n\nESCOLHE O PERFUME DE HOJE\nRecebe uma sugestão explicada a partir da tua coleção. Regista quando usas um perfume e revê o diário sempre que quiseres.\n\nORGANIZA E DESCOBRE\nPesquisa o catálogo por marca, nome ou notas. Adiciona manualmente o que falta. Distingue concentrações, organiza desejos e compara dois perfumes lado a lado. Guarda impressões privadas e o preço que pagaste.\n\nACOMPANHA PREÇOS EM PORTUGAL\nVê ofertas das lojas abrangidas e cria um alerta para a variante que procuras. Confirma disponibilidade, preço e portes com a loja antes de comprar. As ofertas e alertas estão disponíveis em Portugal, em euros.\n\nFICA COM OS TEUS DADOS\nUsa a coleção e o diário offline, sem criar conta. Se quiseres sincronizar entre dispositivos, cria uma conta opcional. Exporta e restaura a tua coleção.\n\nSCENT CUE PRO\nUma compra única desbloqueia tiers por ocasião, rotação e estatísticas avançadas, comparação de três perfumes e opções adicionais de acompanhamento de preços em Portugal. Liga a compra à tua conta opcional para usar o Pro em iPhone e Android.\n\nDisponível em português de Portugal e inglês.",
+    "googleReleaseNotes": "Primeira versão do Scent Cue. Organiza a coleção, guarda as tuas impressões, regista os perfumes que usas e compara o que queres experimentar.",
+    "proName": "Scent Cue Pro",
+    "proAppleDescription": "Desbloqueia a rotação e análises avançadas.",
+    "proGoogleDescription": "Compra única com rotação, comparações, estatísticas e alertas avançados."
+  },
+  "en": {
+    "name": "Scent Cue",
+    "appleSubtitle": "Your fragrance collection",
+    "applePromotionalText": "Pick a scent for today, remember what you sampled and compare what’s next. Keep your fragrance collection with you.",
+    "appleKeywords": "fragrance,perfume,samples,decants,notes,diary,wishlist,compare,bottles,sillage",
+    "googleShortDescription": "Organise your collection, log what you wear and compare fragrances",
+    "description": "Keep your fragrances and the memories you make with them on one personal shelf. Save bottles and samples, remember what you tried and find reasons to reach for your favourites again.\n\nPICK A SCENT FOR TODAY\nGet a suggestion from your collection and see why it came up. Log what you wear and revisit your diary whenever you like.\n\nORGANISE AND DISCOVER\nSearch by brand, name or notes. Add a fragrance manually if it’s missing. Tell concentrations apart, organise your wishlist and compare two scents side by side. Save private impressions and what you paid.\n\nFOLLOW PRICES IN PORTUGAL\nSee offers from covered retailers and set an alert for the exact variant you want. Check availability, price and delivery with the retailer before you order. Retail offers and alerts are available in Portugal, in euros.\n\nKEEP YOUR DATA\nUse the collection and diary offline without creating an account. Create an optional account to sync across devices. Export and restore your collection.\n\nSCENT CUE PRO\nOne purchase unlocks occasion-based rankings, advanced rotation and statistics, three-way comparisons and more price tracking options in Portugal. Link your purchase to an optional account to use Pro on iPhone and Android.\n\nAvailable in European Portuguese and English.",
+    "googleReleaseNotes": "The first release of Scent Cue. Organise your collection, save impressions, log what you wear and compare fragrances you want to try.",
+    "proName": "Scent Cue Pro",
+    "proAppleDescription": "Unlock advanced rotation and insights.",
+    "proGoogleDescription": "One purchase adds advanced rotation, comparisons, insights and price alerts."
+  }
+}

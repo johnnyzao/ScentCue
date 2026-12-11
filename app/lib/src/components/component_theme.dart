@@ -4,7 +4,7 @@ import '../type_styles.dart';
 import 'component_motion.dart';
 
 abstract final class ScentCueTokens {
-  static const control = 12.0, tile = 18.0, panel = 22.0, pill = 999.0;
+  static const control = 7.0, tile = 12.0, panel = 14.0, pill = 999.0;
   static const target = 48.0;
   static const press = Duration(milliseconds: 65);
   static const release = Duration(milliseconds: 105);
@@ -102,7 +102,7 @@ ThemeData withScentCueComponents(
     filledButtonTheme: FilledButtonThemeData(
       style: action.copyWith(
         backgroundColor: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.disabled) ? stage : accent,
+          (states) => states.contains(WidgetState.disabled) ? stage : ink,
         ),
         foregroundColor: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.disabled) ? muted : canvas,

@@ -1,3 +1,7 @@
+import 'wardrobe.dart';
+import 'locale.dart';
+
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/link.dart';
 
@@ -15,7 +19,7 @@ Uri perfumeSearchUri({
   required String name,
   required String house,
   String? concentration,
-  int? volume,
+  num? volume,
 }) => Uri.https('www.google.com', '/search', {
   'q': [
     if (house.isNotEmpty) house,
@@ -34,9 +38,11 @@ class BottleDetail extends StatelessWidget {
     this.fragrance,
     this.entry,
     this.onSave,
+    this.tools,
     this.onMove,
   });
 
+  final Widget? tools;
   final Fragrance? fragrance;
   final CollectionEntry? entry;
   final String returnLabel, heroTag;
@@ -46,18 +52,18 @@ class BottleDetail extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = SteelPalette.of(context);
     final perfume = fragrance ?? entry?.fragrance;
-    final image = perfume?.assetId == null ? perfume?.photo : null;
+    final image = perfume?.photo;
     final name = entry?.name ?? perfume!.name;
     final house = entry?.house ?? perfume!.house;
     final notes = perfume?.notes ?? const <String>[];
     final volume = entry?.volume;
     final origin = entry == null
-        ? 'CATÁLOGO LOCAL'
+        ? context.t('CATÁLOGO LOCAL', 'OFFLINE CATALOGUE')
         : entry!.example
-        ? 'REGISTO DE EXEMPLO'
+        ? context.t('REGISTO DE EXEMPLO', 'EXAMPLE')
         : entry!.catalogId == null
-        ? 'ENTRADA MANUAL'
-        : 'REGISTO PESSOAL';
+        ? context.t('ENTRADA MANUAL', 'MANUAL ENTRY')
+        : context.t('REGISTO PESSOAL', 'PERSONAL ENTRY');
     return SafeArea(
       child: Center(
         child: ConstrainedBox(
@@ -67,13 +73,20 @@ class BottleDetail extends StatelessWidget {
             children: [
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: TextButton.icon(
-                    onPressed: () => Navigator.pop(context),
-                    icon: const Icon(Icons.arrow_back),
-                    label: Text(returnLabel),
-                  ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: TextButton.icon(
+                          onPressed: () => Navigator.pop(context),
+                          icon: const Icon(Icons.arrow_back),
+                          label: Text(returnLabel),
+                        ),
+                      ),
+                    ),
+                    ?tools,
+                  ],
                 ),
               ),
               Expanded(
@@ -106,8 +119,17 @@ class BottleDetail extends StatelessWidget {
                               if (volume != null)
                                 '$volume ml'
                               else if (entry != null)
-                                'Sem volume registado',
-                              if (entry != null) entry!.destination.label,
+                                context.t(
+                                  'Sem volume registado',
+                                  'Volume not recorded',
+                                ),
+                              if (entry != null)
+                                context.t(
+                                  entry!.destination.label,
+                                  entry!.destination == Destination.collection
+                                      ? 'Collection'
+                                      : 'Wishlist',
+                                ),
                             ].join(' · '),
                             style: TextStyle(
                               fontSize: 13,
@@ -123,7 +145,7 @@ class BottleDetail extends StatelessWidget {
                                 if (perfume.segment case final segment?)
                                   ScentSegmentTag(segment),
                                 if (perfume.country case final country?)
-                                  ScentCueTag(country),
+                                  ScentCueTag(facetLabel(context, country)),
                                 if (perfume.arabian)
                                   const ScentSegmentTag(
                                     arabianPerfumery,
@@ -136,12 +158,42 @@ class BottleDetail extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 17),
-                    BottleViewer(
-                      name: name,
-                      assetId: perfume?.assetId,
-                      bottlePhoto: perfume?.photo,
-                      heroTag: heroTag,
-                    ),
+                    if (image != null || perfume?.assetId != null) ...[
+                      if (image == null)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: Text(
+                            context.t('Estudo 3D', '3D study'),
+                            style: indexLabel(palette.accent),
+                          ),
+                        ),
+                      BottleViewer(
+                        name: name,
+                        assetId: image == null ? perfume?.assetId : null,
+                        bottlePhoto: image,
+                        heroTag: heroTag,
+                      ),
+                    ] else
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          context.t(
+                            'Fotografia por confirmar',
+                            'Photo pending verification',
+                          ),
+                          style: TextStyle(fontSize: 12, color: palette.muted),
+                        ),
+                      ),
+                    if (perfume?.assetId != null && image != null)
+                      ExpansionTile(
+                        tilePadding: EdgeInsets.zero,
+                        title: Text(
+                          context.t('Explorar estudo 3D', 'Explore 3D study'),
+                        ),
+                        children: [
+                          BottleViewer(name: name, assetId: perfume!.assetId),
+                        ],
+                      ),
                     if (image != null)
                       Align(
                         alignment: Alignment.centerLeft,
@@ -149,7 +201,9 @@ class BottleDetail extends StatelessWidget {
                           onPressed: () => showScentCueDialog<void>(
                             context: context,
                             builder: (dialog) => AlertDialog(
-                              title: const Text('Crédito da imagem'),
+                              title: Text(
+                                context.t('Crédito da imagem', 'Image credit'),
+                              ),
                               content: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 mainAxisSize: MainAxisSize.min,
@@ -158,7 +212,12 @@ class BottleDetail extends StatelessWidget {
                                   const SizedBox(height: 5),
                                   Text('${image.source} · ${image.license}'),
                                   const SizedBox(height: 5),
-                                  const Text('Redimensionada para o catálogo.'),
+                                  Text(
+                                    context.t(
+                                      'Redimensionada para o catálogo.',
+                                      'Resized for the catalogue.',
+                                    ),
+                                  ),
                                   Wrap(
                                     children: [
                                       Link(
@@ -167,8 +226,11 @@ class BottleDetail extends StatelessWidget {
                                         builder: (context, follow) =>
                                             TextButton(
                                               onPressed: follow,
-                                              child: const Text(
-                                                'Imagem original',
+                                              child: Text(
+                                                context.t(
+                                                  'Imagem original',
+                                                  'Original image',
+                                                ),
                                               ),
                                             ),
                                       ),
@@ -178,7 +240,9 @@ class BottleDetail extends StatelessWidget {
                                         builder: (context, follow) =>
                                             TextButton(
                                               onPressed: follow,
-                                              child: const Text('Licença'),
+                                              child: Text(
+                                                context.t('Licença', 'Licence'),
+                                              ),
                                             ),
                                       ),
                                     ],
@@ -188,20 +252,85 @@ class BottleDetail extends StatelessWidget {
                               actions: [
                                 TextButton(
                                   onPressed: () => Navigator.pop(dialog),
-                                  child: const Text('Fechar'),
+                                  child: Text(context.t('Fechar', 'Close')),
                                 ),
                               ],
                             ),
                           ),
                           icon: const Icon(Icons.photo_outlined, size: 16),
-                          label: const Text('Crédito da imagem'),
+                          label: Text(
+                            context.t('Crédito da imagem', 'Image credit'),
+                          ),
                         ),
+                      ),
+                    if (entry case final e?) ...[
+                      const SizedBox(height: 12),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 6,
+                        children: [
+                          if (e.kind == 'sample')
+                            ScentCueTag(context.t('Amostra', 'Sample')),
+                          if (e.kind == 'decant') const ScentCueTag('Decant'),
+                          if (e.favorite)
+                            ScentCueTag(context.t('Favorito', 'Favourite')),
+                          if (e.occasion.isNotEmpty) ScentCueTag(e.occasion),
+                          if (e.remaining != null)
+                            ScentCueTag(
+                              context.t(
+                                'Restam ${e.remaining} ml',
+                                '${e.remaining} ml left',
+                              ),
+                            ),
+                          if (e.priceCents != null)
+                            ScentCueTag(
+                              '${context.t('Pago', 'Paid')} · ${e.currency == 'EUR' ? money(e.priceCents!, english: context.english) : '${(e.priceCents! / 100).toStringAsFixed(2)} ${e.currency}'}',
+                            ),
+                          if (e.targetCents != null)
+                            ScentCueTag(
+                              '${context.t('Objetivo', 'Target')} · ${money(e.targetCents!, english: context.english)}',
+                            ),
+                          if (e.duration.isNotEmpty)
+                            ScentCueTag(
+                              '${context.t('Duração', 'Longevity')} · ${e.duration}',
+                            ),
+                          if (e.projection.isNotEmpty)
+                            ScentCueTag(
+                              '${context.t('Projeção', 'Projection')} · ${e.projection}',
+                            ),
+                          if (e.manualStrength.isNotEmpty && perfume == null)
+                            ScentCueTag(e.manualStrength),
+                          for (final item in e.tiers.entries)
+                            ScentCueTag('${item.key} · ${item.value}'),
+                        ],
+                      ),
+                      if (e.shop.isNotEmpty ||
+                          e.bought.isNotEmpty ||
+                          e.batch.isNotEmpty)
+                        Text(
+                          [
+                            e.shop,
+                            e.bought,
+                            if (e.batch.isNotEmpty)
+                              context.t('Lote ${e.batch}', 'Batch ${e.batch}'),
+                          ].where((s) => s.isNotEmpty).join(' · '),
+                        ),
+                    ],
+                    if (entry?.note.isNotEmpty == true)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 12),
+                        child: Text(entry!.note),
                       ),
                     const SizedBox(height: 24),
                     ScentNotes(
                       notes: notes,
                       pyramid: perfume?.pyramid,
-                      inspectMotion: Uri.base.queryParameters['motion'] == '1',
+                      inspectMotion:
+                          (kDebugMode ||
+                              const bool.fromEnvironment(
+                                'SCENT_MOTION_REVIEW',
+                              )) &&
+                          Uri.base.queryParameters['motion'] == '1',
                     ),
                     const SizedBox(height: 17),
                     Divider(color: palette.line),
@@ -218,7 +347,12 @@ class BottleDetail extends StatelessWidget {
                         builder: (context, follow) => TextButton.icon(
                           onPressed: follow,
                           icon: const Icon(Icons.open_in_new, size: 16),
-                          label: const Text('Pesquisar no Google'),
+                          label: Text(
+                            context.t(
+                              'Pesquisar no Google',
+                              'Search on Google',
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -230,20 +364,27 @@ class BottleDetail extends StatelessWidget {
                           onPressed: () => showScentCueDialog<void>(
                             context: context,
                             builder: (dialog) => AlertDialog(
-                              title: Text('Fonte · $source'),
+                              title: Text(
+                                context.t(
+                                  'Fonte · $source',
+                                  'Source · $source',
+                                ),
+                              ),
                               content: SelectableText(
                                 perfume!.sourceUrl ?? source,
                               ),
                               actions: [
                                 TextButton(
                                   onPressed: () => Navigator.pop(dialog),
-                                  child: const Text('Fechar'),
+                                  child: Text(context.t('Fechar', 'Close')),
                                 ),
                               ],
                             ),
                           ),
                           icon: const Icon(Icons.link, size: 18),
-                          label: Text('Fonte · $source'),
+                          label: Text(
+                            context.t('Fonte · $source', 'Source · $source'),
+                          ),
                         ),
                       ),
                     ],
@@ -264,8 +405,11 @@ class BottleDetail extends StatelessWidget {
                       ),
                       label: Text(
                         onSave != null
-                            ? 'Guardar perfume'
-                            : 'Mover para a Coleção',
+                            ? context.t('Guardar perfume', 'Save fragrance')
+                            : context.t(
+                                'Mover para a Coleção',
+                                'Move to collection',
+                              ),
                       ),
                     ),
                   ),

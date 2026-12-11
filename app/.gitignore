@@ -46,3 +46,17 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Private deployment configuration
+*.jks
+*.keystore
+*.p8
+*.p12
+**/google-services.json
+**/GoogleService-Info.plist
+.env*
+*.mobileprovision
+
+/android/build/
+/config.*.json
+!/config.example.json

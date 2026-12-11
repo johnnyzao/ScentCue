@@ -1,3 +1,6 @@
+import 'locale.dart';
+import 'note_names.dart';
+
 import 'dart:math' as math;
 import 'dart:typed_data';
 
@@ -27,11 +30,7 @@ const _notes = <String, _Note>{
   'patchouli': (label: 'TERROSO', family: ScentFamily.chipre),
 };
 
-typedef _Tier = ({
-  String? title,
-  String? hint,
-  List<String> cards,
-});
+typedef _Tier = ({String? title, String? hint, List<String> cards});
 
 const _fallback = (label: '', family: null);
 const _fallbackGlow = Color(0xffb5c8cb);
@@ -67,6 +66,7 @@ class _ScentNotesState extends State<ScentNotes>
     }
     return _cardKeys[index];
   }
+
   late final _clock = AnimationController(
     vsync: this,
     duration: _duration,
@@ -82,13 +82,7 @@ class _ScentNotesState extends State<ScentNotes>
   List<_Tier> get _tiers {
     final pyramid = widget.pyramid;
     if (pyramid == null || pyramid.isEmpty) {
-      return [
-        (
-          title: null,
-          hint: null,
-          cards: widget.notes,
-        ),
-      ];
+      return [(title: null, hint: null, cards: widget.notes)];
     }
     return [
       for (final (title, hint, notes) in [
@@ -96,12 +90,7 @@ class _ScentNotesState extends State<ScentNotes>
         ('CORAÇÃO', 'O corpo do perfume', pyramid.heart),
         ('FUNDO', 'O que fica na pele', pyramid.base),
       ])
-        if (notes.isNotEmpty)
-          (
-            title: title,
-            hint: hint,
-            cards: notes,
-          ),
+        if (notes.isNotEmpty) (title: title, hint: hint, cards: notes),
     ];
   }
 
@@ -118,8 +107,7 @@ class _ScentNotesState extends State<ScentNotes>
     return starts;
   }
 
-  int get _cardCount =>
-      _tiers.fold(0, (sum, tier) => sum + tier.cards.length);
+  int get _cardCount => _tiers.fold(0, (sum, tier) => sum + tier.cards.length);
   int get _rowCount => math.max(1, _rowStarts.length);
   Duration get _duration => Duration(milliseconds: _rowTime * _rowCount);
 
@@ -154,6 +142,10 @@ class _ScentNotesState extends State<ScentNotes>
 
   void _revealVisibleRow() {
     if (_cardCount == 0) return;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _clock.value = 1;
+      return;
+    }
     if (_clock.isAnimating || _clock.value == 1) return;
     if (_route?.status == AnimationStatus.forward ||
         _route?.status == AnimationStatus.reverse) {
@@ -166,8 +158,7 @@ class _ScentNotesState extends State<ScentNotes>
     final end = (row + 1) / rows;
     final scroll = _scroll;
     if (scroll != null && scroll.hasContentDimensions) {
-      final card = _keyFor(_rowStarts[row]).currentContext
-          ?.findRenderObject();
+      final card = _keyFor(_rowStarts[row]).currentContext?.findRenderObject();
       if (card is! RenderBox || !card.attached || !card.hasSize) return;
       final viewport = RenderAbstractViewport.maybeOf(card);
       if (viewport == null) return;
@@ -235,16 +226,24 @@ class _ScentNotesState extends State<ScentNotes>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('PERFIL OLFATIVO', style: indexLabel(palette.accent)),
+        Text(
+          context.t('PERFIL OLFATIVO', 'SCENT PROFILE'),
+          style: indexLabel(palette.accent),
+        ),
         const SizedBox(height: 7),
         Text(
-          phased ? 'Pirâmide olfativa' : 'Notas em destaque',
+          phased
+              ? context.t('Pirâmide olfativa', 'Fragrance pyramid')
+              : context.t('Notas em destaque', 'Featured notes'),
           style: editorial(palette.ink, 29),
         ),
         const SizedBox(height: 12),
         if (notes.isEmpty && !phased)
           Text(
-            'Ainda não há notas nesta ficha.',
+            context.t(
+              'Ainda não há notas nesta ficha.',
+              'Notes are not available yet.',
+            ),
             style: TextStyle(color: palette.muted),
           )
         else
@@ -278,9 +277,28 @@ class _ScentNotesState extends State<ScentNotes>
                         spacing: 8,
                         crossAxisAlignment: WrapCrossAlignment.end,
                         children: [
-                          Text(title, style: indexLabel(palette.accent)),
                           Text(
-                            tier.hint!,
+                            context.t(
+                              title,
+                              {
+                                    'SAÍDA': 'TOP',
+                                    'CORAÇÃO': 'HEART',
+                                    'FUNDO': 'BASE',
+                                  }[title] ??
+                                  title,
+                            ),
+                            style: indexLabel(palette.accent),
+                          ),
+                          Text(
+                            context.t(
+                              tier.hint!,
+                              {
+                                    'SAÍDA': 'First impression',
+                                    'CORAÇÃO': 'The heart of the scent',
+                                    'FUNDO': 'What stays on skin',
+                                  }[title] ??
+                                  tier.hint!,
+                            ),
                             style: TextStyle(
                               color: palette.muted,
                               fontSize: 12,
@@ -328,7 +346,10 @@ class _ScentNotesState extends State<ScentNotes>
         if (!phased && notes.isNotEmpty) ...[
           const SizedBox(height: 8),
           Text(
-            'A fonte não separa saída, coração e fundo.',
+            context.t(
+              'A fonte não separa saída, coração e fundo.',
+              'The source does not separate top, heart and base notes.',
+            ),
             style: TextStyle(color: palette.muted, fontSize: 12),
           ),
         ],
@@ -555,7 +576,17 @@ class _NoteCard extends StatelessWidget {
                                   ),
                                 Flexible(
                                   child: Text(
-                                    spec.label,
+                                    context.t(
+                                      spec.label,
+                                      {
+                                            'CÍTRICO': 'CITRUS',
+                                            'AMADEIRADO': 'WOODY',
+                                            'FRUTADO': 'FRUITY',
+                                            'ALMISCARADO': 'MUSKY',
+                                            'TERROSO': 'EARTHY',
+                                          }[spec.label] ??
+                                          spec.label,
+                                    ),
                                     style: indexLabel(glow).copyWith(
                                       fontSize: 8,
                                       letterSpacing: 1.25,
@@ -565,7 +596,7 @@ class _NoteCard extends StatelessWidget {
                               ],
                             ),
                           Text(
-                            label,
+                            noteName(label, context.english),
                             style: editorial(Colors.white, 23),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
@@ -575,9 +606,7 @@ class _NoteCard extends StatelessWidget {
                     ),
                     if (flare > 0 && flare < 1)
                       IgnorePointer(
-                        child: CustomPaint(
-                          painter: _ScentGleam(flare, glow),
-                        ),
+                        child: CustomPaint(painter: _ScentGleam(flare, glow)),
                       ),
                   ],
                 ),

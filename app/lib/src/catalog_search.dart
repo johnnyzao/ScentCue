@@ -1,6 +1,9 @@
+import 'locale.dart';
+
 import 'package:material_ui/material_ui.dart';
 
-import 'bottle_viewer.dart';
+import 'bottle_photo.dart';
+import 'atelier.dart';
 import 'components/controls.dart';
 import 'fragrance.dart';
 import 'offline_catalogue.dart';
@@ -25,8 +28,9 @@ class CatalogSearchField extends StatelessWidget {
   Widget build(BuildContext context) => ScentCueSearchField(
     controller: controller,
     onChanged: onChanged,
-    label: 'Pesquisar perfumes',
-    hint: 'Nome, marca ou segmento',
+    clearLabel: context.t('Limpar pesquisa', 'Clear search'),
+    label: context.t('Pesquisar perfumes', 'Search fragrances'),
+    hint: context.t('Nome, marca ou nota', 'Name, brand or note'),
   );
 }
 
@@ -46,16 +50,32 @@ class CatalogTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = SteelPalette.of(context);
-    final picture = BottlePicture(
-      assetId: fragrance.assetId,
-      bottlePhoto: fragrance.photo,
-    );
+    final photo = fragrance.photo;
+    final real = photo?.depiction == PhotoDepiction.bottle;
+    final picture = real
+        ? ClipRRect(
+            borderRadius: BorderRadius.circular(13),
+            child: ColoredBox(
+              color: Colors.white,
+              child: Image.asset(
+                photo!.asset,
+                fit: fragrance.id == cocoId || fragrance.id == santalId
+                    ? BoxFit.cover
+                    : BoxFit.contain,
+                excludeFromSemantics: true,
+              ),
+            ),
+          )
+        : null;
     final meta = <(String, ScentSegment?)>[
       (fragrance.house, null),
       if (fragrance.concentration.isNotEmpty) (fragrance.concentration, null),
       if (fragrance.segment case final segment?)
-        (segment, ScentSegment.fromLabel(segment)),
-      if (fragrance.arabian) (arabianPerfumery, ScentSegment.arabe),
+        (facetLabel(context, segment), ScentSegment.fromLabel(segment)),
+      if (fragrance.arabian)
+        (facetLabel(context, arabianPerfumery), ScentSegment.arabe),
+      if (photo?.depiction == PhotoDepiction.packaging)
+        (context.t('Foto da embalagem', 'Packaging photo'), null),
       if (status case final value?) (value, null),
     ];
     final spans = <InlineSpan>[];
@@ -75,28 +95,50 @@ class CatalogTile extends StatelessWidget {
       }
       spans.add(TextSpan(text: text));
     }
-    return ListTile(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
-      leading: Container(
-        width: 52,
-        height: 56,
-        padding: const EdgeInsets.all(4),
-        decoration: BoxDecoration(
-          color: palette.stage,
-          borderRadius: BorderRadius.circular(5),
-        ),
-        child: heroTag == null ? picture : Hero(tag: heroTag!, child: picture),
-      ),
-      title: Text(
-        fragrance.name,
-        style: const TextStyle(fontWeight: FontWeight.w700),
-      ),
-      subtitle: Text.rich(
-        TextSpan(children: spans),
-        style: TextStyle(fontSize: 12, color: palette.muted),
-      ),
-      trailing: const Icon(Icons.chevron_right),
+    return InkWell(
+      borderRadius: BorderRadius.circular(12),
       onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 13),
+        child: Row(
+          children: [
+            if (picture != null) ...[
+              SizedBox(
+                width: 88,
+                height: 100,
+                child: heroTag == null
+                    ? picture
+                    : Hero(tag: heroTag!, child: picture),
+              ),
+              const SizedBox(width: 16),
+            ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    fragrance.name,
+                    style: editorial(palette.ink, 23),
+                    maxLines: 3,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 5),
+                  Text.rich(
+                    TextSpan(children: spans),
+                    style: TextStyle(
+                      fontSize: 12,
+                      height: 1.55,
+                      color: palette.muted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Icon(Icons.chevron_right, size: 19, color: palette.muted),
+          ],
+        ),
+      ),
     );
   }
 }

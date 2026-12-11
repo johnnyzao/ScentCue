@@ -1,0 +1,2 @@
+# Keep the packaged catalogue byte-identical to public/data/catalogue.json.gz.
+app/assets/catalogue/catalogue.json text eol=crlf

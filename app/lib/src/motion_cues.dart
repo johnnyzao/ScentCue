@@ -75,7 +75,10 @@ class RouteReveal extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final animation = ModalRoute.of(context)?.animation;
-    if (animation == null) return child;
+    if (animation == null ||
+        MediaQuery.maybeDisableAnimationsOf(context) == true) {
+      return child;
+    }
     return AnimatedBuilder(
       animation: animation,
       child: child,
@@ -122,11 +125,15 @@ class _MotionBeatState extends State<MotionBeat>
   }
 
   @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-    animation: _clock,
-    builder: (context, child) => widget.builder(context, _clock.value, child),
-    child: widget.child,
-  );
+  Widget build(BuildContext context) =>
+      MediaQuery.maybeDisableAnimationsOf(context) == true
+      ? widget.builder(context, 1, widget.child)
+      : AnimatedBuilder(
+          animation: _clock,
+          builder: (context, child) =>
+              widget.builder(context, _clock.value, child),
+          child: widget.child,
+        );
 }
 
 class ChosenPerfumeCue extends StatelessWidget {
@@ -162,7 +169,7 @@ class BottleArrival extends StatelessWidget {
         final prepare = math.sin(math.pi * motionPhase(t, 0, .23));
         final settle = Curves.easeOutBack.transform(motionPhase(t, .16, .86));
         return Stack(
-          fit: StackFit.expand,
+          fit: StackFit.passthrough,
           children: [
             if (t > .14 && t < 1)
               Positioned.fill(

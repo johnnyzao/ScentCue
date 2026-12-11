@@ -1,3 +1,5 @@
+import 'locale.dart';
+
 import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
@@ -77,8 +79,14 @@ class _BottleViewerState extends State<BottleViewer> {
   });
 
   String _valueAt(int change) => _showcase
-      ? 'Ângulo ${((_frame + change) % turntableFrameCount) * 6} graus'
-      : '${(_angle + change) % 3 + 1} de 3';
+      ? context.t(
+          'Ângulo ${((_frame + change) % turntableFrameCount) * 6} graus',
+          'Angle ${((_frame + change) % turntableFrameCount) * 6} degrees',
+        )
+      : context.t(
+          '${(_angle + change) % 3 + 1} de 3',
+          '${(_angle + change) % 3 + 1} of 3',
+        );
 
   KeyEventResult _key(FocusNode _, KeyEvent event) {
     if (event is! KeyDownEvent && event is! KeyRepeatEvent) {
@@ -103,6 +111,9 @@ class _BottleViewerState extends State<BottleViewer> {
   Widget build(BuildContext context) {
     final palette = SteelPalette.of(context);
     final pages = _frames;
+    if (widget.assetId == null && widget.bottlePhoto == null) {
+      return const SizedBox.shrink();
+    }
     final picture = _showcase
         ? Image.asset(
             turntableCover,
@@ -128,33 +139,38 @@ class _BottleViewerState extends State<BottleViewer> {
     if (real != null) {
       return Semantics(
         image: true,
-        label: '${real.label} de ${widget.name}',
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: palette.stage,
-            border: Border.all(color: palette.line),
-            borderRadius: BorderRadius.circular(8),
-          ),
-          child: SizedBox(
-            height: 254,
-            width: double.infinity,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(13, 12, 13, 11),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  ExcludeSemantics(
-                    child: Text(
-                      real.label.toUpperCase(),
-                      style: indexLabel(palette.ink),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Expanded(child: photo),
-                ],
+        label: context.t(
+          '${real.label} de ${widget.name}',
+          '${real.depiction == PhotoDepiction.bottle ? "Bottle" : "Packaging"} photo of ${widget.name}',
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(18),
+              child: ColoredBox(
+                color: Colors.white,
+                child: AspectRatio(
+                  aspectRatio: real.depiction == PhotoDepiction.bottle
+                      ? 1.18
+                      : 1.55,
+                  child: photo,
+                ),
               ),
             ),
-          ),
+            const SizedBox(height: 12),
+            ExcludeSemantics(
+              child: Text(
+                context.t(
+                  real.label.toUpperCase(),
+                  real.depiction == PhotoDepiction.bottle
+                      ? 'BOTTLE PHOTO'
+                      : 'PACKAGING PHOTO',
+                ),
+                style: indexLabel(palette.muted),
+              ),
+            ),
+          ],
         ),
       );
     }
@@ -190,9 +206,10 @@ class _BottleViewerState extends State<BottleViewer> {
                       top: 13,
                       left: 13,
                       child: Text(
-                        widget.assetId == null
-                            ? 'SILHUETA ILUSTRATIVA'
-                            : 'VISTA ${_angle + 1} DE 3',
+                        context.t(
+                          'VISTA ${_angle + 1} DE 3',
+                          'VIEW ${_angle + 1} OF 3',
+                        ),
                         style: indexLabel(
                           palette.dark ? palette.ink : palette.accent,
                         ),
@@ -200,11 +217,13 @@ class _BottleViewerState extends State<BottleViewer> {
                     ),
                     Positioned(
                       bottom: 11,
+                      right: 12,
                       left: 13,
                       child: Text(
-                        widget.assetId == null
-                            ? 'Silhueta ilustrativa · não representa o frasco real.'
-                            : 'Desliza para ver outro ângulo',
+                        context.t(
+                          'Desliza para ver outro ângulo',
+                          'Swipe to see another angle',
+                        ),
                         style: TextStyle(color: palette.muted, fontSize: 12),
                       ),
                     ),
@@ -223,8 +242,14 @@ class _BottleViewerState extends State<BottleViewer> {
         child: Semantics(
           label: _interactive
               ? (_showcase
-                    ? 'Rotação 360° de ${widget.name}'
-                    : 'Vistas de ${widget.name}')
+                    ? context.t(
+                        'Rotação 360° de ${widget.name}',
+                        '360° view of ${widget.name}',
+                      )
+                    : context.t(
+                        'Vistas de ${widget.name}',
+                        'Views of ${widget.name}',
+                      ))
               : null,
           value: _interactive ? _valueAt(0) : null,
           increasedValue: _interactive ? _valueAt(1) : null,
@@ -298,65 +323,13 @@ class BottlePicture extends StatelessWidget {
     final path = assetId == null
         ? bottlePhoto?.asset
         : 'assets/bottles/${assetId}_$angle.png';
-    if (path == null) return const _Silhouette();
+    if (path == null) return const SizedBox.shrink();
     return Image.asset(
       path,
       fit: BoxFit.contain,
       gaplessPlayback: true,
       excludeFromSemantics: true,
-      errorBuilder: (_, _, _) => const _Silhouette(),
+      errorBuilder: (_, _, _) => const SizedBox.shrink(),
     );
   }
-}
-
-class _Silhouette extends StatelessWidget {
-  const _Silhouette();
-
-  @override
-  Widget build(BuildContext context) {
-    final palette = SteelPalette.of(context);
-    return Center(
-      child: FractionallySizedBox(
-        heightFactor: .62,
-        widthFactor: .63,
-        child: AspectRatio(
-          aspectRatio: .65,
-          child: CustomPaint(painter: _OutlinePainter(palette.accent)),
-        ),
-      ),
-    );
-  }
-}
-
-class _OutlinePainter extends CustomPainter {
-  const _OutlinePainter(this.color);
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width, h = size.height;
-    final brush = Paint()
-      ..color = color.withValues(alpha: .72)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.4;
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(w * .24, h * .23, w * .52, h * .59),
-        const Radius.circular(9),
-      ),
-      brush,
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        Rect.fromLTWH(w * .39, h * .11, w * .22, h * .12),
-        const Radius.circular(3),
-      ),
-      brush,
-    );
-    canvas.drawLine(Offset(w * .4, h * .52), Offset(w * .6, h * .52), brush);
-    canvas.drawLine(Offset(w * .44, h * .58), Offset(w * .56, h * .58), brush);
-  }
-
-  @override
-  bool shouldRepaint(_OutlinePainter oldDelegate) => oldDelegate.color != color;
 }

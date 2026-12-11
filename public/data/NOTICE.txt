@@ -1,0 +1,18 @@
+Scent Cue · catálogo offline combinado
+Base de dados derivada e respetiva organização: Open Database License 1.0.
+https://opendatacommons.org/licenses/odbl/1-0/
+Cópia legível por máquina: catalogue.json
+
+Openfume — https://stanczykwyatt.github.io/openfume/
+Base de dados ODbL 1.0. Fontes, créditos e licenças de origem:
+https://stanczykwyatt.github.io/openfume/sources/
+Inclui dados do Wikidata e Open Beauty Facts, além de factos publicados pelas marcas, conforme documentado pelo Openfume. As fotografias são uma seleção separada. Cada ficheiro em photos/ tem fonte, autor e licença próprios em photos.json e na respetiva ficha.
+
+Scento — https://www.scento.com/perfume-database
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+Attribution: Scento — https://www.scento.com/perfume-database
+Source release: Scento Perfume Database (2026-10-29).
+https://github.com/Scento-com/perfume-dataset/tree/086769ecf1add770ea6646bd4d88d39f0e7cddeb
+
+Alterações no Scent Cue: união das fontes, seleção de campos, remoção de duplicados e de formatos que não são perfumes, normalização de nomes, parte das notas em português e classificação editorial por marca. Os dados Scento originais mantêm a sua licença. Este aviso não abrange o código da app, as imagens ou os registos pessoais.

@@ -12,6 +12,10 @@ O catálogo é independente da coleção pessoal. O Flutter abre um ficheiro loc
 
 Não é um inventário mundial completo. A importação de dados não usa descrições promocionais, avaliações nem estimativas de acordes. A seleção de [fotografias](FOTOGRAFIAS.md) é independente e tem licenças próprias. Cada ficha importada tem a ligação para a fonte. Onde a fonte não indica concentração ou não há classificação de segmento/origem, esse campo permanece em aberto.
 
+## Complementos revistos
+
+A edição EDP de Coco Mademoiselle mantém o identificador do Openfume e inclui as cinco notas por fase confirmadas na [ficha portuguesa da Chanel](https://www.chanel.com/pt/perfumes/p/116420/coco-mademoiselle-eau-de-parfum-vaporizador/). O campo `noteSource` liga à ficha. A alteração é reproduzível em `add_reviewed_notes` e está incluída no JSON descarregável.
+
 ## Como se juntam os dados
 
 1. Normalizar marcas e alguns nomes comprovados. A concentração integra a chave da versão. Diferentes volumes ou recargas não são novas versões.

@@ -1,0 +1,19 @@
+{
+  "file": "scent-cue-fica-no-ar.mp4",
+  "sha256": "9824cfc88f4c9198a2f0d34a4ae9c9a9db74551888c0ea2d3b6d06da4e426c8b",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "decoded_frames": 360,
+  "duration": 12.0,
+  "profile": "High",
+  "pixel_format": "yuv420p",
+  "rec709": true,
+  "square_pixels": true,
+  "progressive": true,
+  "faststart": true,
+  "bitrate_mbps": 2.2545813333333333,
+  "audio": null,
+  "visual_playback_reviewed": false,
+  "sound_auditioned": false
+}

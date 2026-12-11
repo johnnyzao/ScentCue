@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141b1f">
+  <title>Scent Cue — Fica no ar.</title>
+  <link rel="icon" href="assets/curva-night.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="scene.css">
+  <script defer src="scene.js"></script>
+</head>
+<body>
+  <main class="preview">
+    <header class="preview-header">
+      <div>
+        <p class="eyebrow">MOTION TEASER <span>02 / SEGUNDA MARCA</span></p>
+        <h1>Fica no ar.</h1>
+      </div>
+      <p class="preview-spec">Scent Cue<br><span>12 s · 16:9 · Sem som</span></p>
+    </header>
+    <div class="frame">
+      <svg id="stage" viewBox="0 0 1280 720" role="img" aria-labelledby="visual-title visual-description">
+        <title id="visual-title">Scent Cue. Fica no ar.</title>
+        <desc id="visual-description">A ponta do frasco transforma-se numa linha que escreve a assinatura do estudo.</desc>
+        <defs>
+          <radialGradient id="glass-field" cx=".5" cy=".4" r=".59">
+            <stop stop-color="#2c3a42"/><stop offset="1" stop-color="#1c2328"/>
+          </radialGradient>
+          <radialGradient id="paper-field" cx=".48" cy=".52" r=".68">
+            <stop stop-color="#f0f2f1"/><stop offset="1" stop-color="#e1e6e7"/>
+          </radialGradient>
+          <clipPath id="paper-mask"><circle id="paper-front" cx="661" cy="337" r="0"/></clipPath>
+        </defs>
+        <rect width="1280" height="720" fill="url(#glass-field)"/>
+        <rect id="paper-sheet" width="1280" height="720" fill="url(#paper-field)" clip-path="url(#paper-mask)"/>
+
+        <g id="annotations" fill="currentColor">
+          <path d="M92 101H1188M92 619H1188" fill="none" stroke="currentColor" opacity=".27"/>
+          <text class="plate-label" x="92" y="81">SCENT CUE</text>
+          <text class="plate-label" x="1188" y="81" text-anchor="end">ESTUDO DE MARCA / 02</text>
+        </g>
+        <g id="rings" transform="translate(640 273)" fill="none" stroke="#a7bec7" stroke-width="1">
+          <circle r="126" opacity=".28"/>
+          <circle r="143" opacity=".15"/>
+          <path d="M-156 0h9m294 0h9M0 -156v9m0 294v9" opacity=".58"/>
+        </g>
+
+        <g id="opening-mark">
+          <image id="mark-night" href="assets/curva-night.svg" width="184" height="184"/>
+          <image id="mark-day" href="assets/curva-day.svg" width="184" height="184" opacity="0"/>
+        </g>
+        <g id="opening-name" text-anchor="middle" fill="#f0f2f1">
+          <text class="wordmark" x="640" y="478" font-size="82">Scent Cue</text>
+          <text class="plate-label" x="640" y="518" fill="#afbdc1">YOUR PERFUME COLLECTION</text>
+        </g>
+
+        <g id="callout" fill="#4b626b" opacity="0">
+          <path d="M297 274h26" fill="none" stroke="currentColor" opacity=".55"/>
+          <text class="plate-label" x="336" y="279">UMA NOTA QUE PERMANECE</text>
+        </g>
+        <path id="bridge" d="M660.125 337.75 C632 355 594 350 551 333 S473 270 428 267 C333 262 254 310 235 355 C221 392 247 430 280 426 Q289 423 295 412.2" fill="none" stroke-width="3.1" stroke-linecap="round"/>
+
+        <g id="signature" transform="translate(295 313) scale(1.6)" fill="none" stroke="#35545f" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M0 62C6 52 15 38 25 15C29 6 36 2 47 3C54 4 60 7 70 4" data-from="3.92" data-to="4.65" stroke-width="3.7"/>
+          <path d="M10 31C24 28 40 30 55 25" data-from="4.55" data-to="4.81" stroke-width="2.35"/>
+          <path d="M45 55Q59 50 66 40C64 46 58 57 64 58Q69 61 80 54" data-from="4.76" data-to="5.05" stroke-width="2.7"/>
+          <path d="M69 30l1 -.9" data-from="5.02" data-to="5.14" stroke-width="3.2"/>
+          <path d="M106 42C99 35 89 39 83 46C76 55 82 62 94 58Q102 56 113 50" data-from="5.12" data-to="5.46" stroke-width="2.8"/>
+          <path d="M136 42C130 34 119 39 113 47C107 55 112 62 120 58Q130 53 136 42C132 52 127 61 140 58Q148 56 155 50" data-from="5.43" data-to="5.91" stroke-width="2.85"/>
+          <path d="M179 54Q190 46 192 40L186 59C192 53 203 38 211 40C218 43 203 57 209 59Q216 62 224 54" data-from="6.05" data-to="6.54" stroke-width="2.85"/>
+          <path d="M242 39C232 36 223 47 224 54C225 63 238 60 244 52C249 46 248 38 242 39Q236 41 240 47Q248 51 260 45" data-from="6.48" data-to="7.03" stroke-width="2.85"/>
+          <path d="M312 42C306 34 295 39 289 47C283 55 288 62 296 58Q306 53 312 42C308 52 303 61 316 58Q324 56 331 50" data-from="7.15" data-to="7.63" stroke-width="2.85"/>
+          <path d="M328 55Q339 45 344 36C346 39 343 44 339 46C345 46 348 44 353 42C354 48 341 55 345 58C349 63 359 57 371 51" data-from="7.58" data-to="8.19" stroke-width="2.85"/>
+          <path d="M383 56l1 -.8" data-from="8.26" data-to="8.38" stroke-width="4.6"/>
+          <path d="M92 83C171 76 274 76 357 70" data-from="8.38" data-to="9.09" stroke-width="1.7" opacity=".56"/>
+        </g>
+        <circle id="pen" r="4.3" opacity="0" fill="#35545f"/>
+
+        <g id="closing-name" fill="#1c2328" opacity="0">
+          <image href="assets/curva-day.svg" x="91" y="642" width="43" height="43"/>
+          <text class="wordmark" x="146" y="674" font-size="35">Scent Cue</text>
+          <text class="plate-label" x="1188" y="674" text-anchor="end" fill="#4b626b">YOUR PERFUME COLLECTION</text>
+        </g>
+      </svg>
+    </div>
+    <section class="controls" aria-label="Leitor do teaser">
+      <div class="transport">
+        <button id="play" type="button">Reproduzir</button>
+        <button id="restart" type="button">Reiniciar</button>
+      </div>
+      <div class="timeline">
+        <label class="sr-only" for="seek">Posição no teaser</label>
+        <input id="seek" type="range" min="0" max="12" value="0" step="0.01">
+        <output id="time" for="seek">00.00 / 12.00 s</output>
+      </div>
+      <div class="moments" aria-label="Momentos-chave">
+        <button type="button" data-seek="1.2">01 Marca</button>
+        <button type="button" data-seek="3.3">02 Passagem</button>
+        <button type="button" data-seek="6.5">03 Escrita</button>
+        <button type="button" data-seek="10.8">04 Fecho</button>
+      </div>
+    </section>
+    <footer class="preview-footer">
+      <p>O mesmo HTML alimenta a prévia e o render. «Fica no ar.» é a frase do estudo.</p>
+      <p><a href="scent-cue-fica-no-ar.mp4" download>Descarregar MP4</a> <span>·</span> <a href="scent-cue-fonte.zip" download>Fonte editável</a></p>
+    </footer>
+  </main>
+</body>
+</html>

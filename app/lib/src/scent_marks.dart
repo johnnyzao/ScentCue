@@ -1,3 +1,5 @@
+import 'locale.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'components/component_theme.dart';
@@ -29,8 +31,10 @@ enum ScentSegment {
     return switch (key) {
       'nicho' => ScentSegment.nicho,
       'designer' => ScentSegment.designer,
-      'árabe' || 'arabe' || 'perfumaria árabe' || 'perfumaria arabe' =>
-        ScentSegment.arabe,
+      'árabe' ||
+      'arabe' ||
+      'perfumaria árabe' ||
+      'perfumaria arabe' => ScentSegment.arabe,
       _ => null,
     };
   }
@@ -208,7 +212,12 @@ class ScentSegmentTag extends StatelessWidget {
           spacing: 6,
           children: [
             if (resolved != null) ScentSegmentShape(resolved, size: 13),
-            Text(label, style: TextStyle(color: palette.ink, fontSize: 12)),
+            Flexible(
+              child: Text(
+                facetLabel(context, label),
+                style: TextStyle(color: palette.ink, fontSize: 12),
+              ),
+            ),
           ],
         ),
       ),

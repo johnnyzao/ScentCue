@@ -19,7 +19,8 @@
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="Scent Cue, a tua coleção de perfumes numa prateleira.">
-  <meta name="theme-color" content="#1C2328">
+  <meta name="theme-color" content="#F0F2F1" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1C2328" media="(prefers-color-scheme: dark)">
 
   <!--
     Uncomment the tag below to lay the app out underneath the parts of the
@@ -41,10 +42,14 @@
 
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg"/>
+  <link rel="alternate icon" type="image/png" sizes="48x48" href="favicon.png">
 
   <title>Scent Cue · A minha prateleira</title>
   <link rel="manifest" href="manifest.json">
-  <style>body { margin: 0; background: #1c2328; }</style>
+  <style>
+    body { margin: 0; background: #f0f2f1; }
+    @media (prefers-color-scheme: dark) { body { background: #1c2328; } }
+  </style>
 </head>
 <body>
   <!--

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-PT" data-theme="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c2328">
+  <title>Acorde — Estudos de carregamento</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="../../app/assets/bottles/terre_0.png" as="image">
+  <link rel="preload" href="../../app/assets/bottles/armaf_0.png" as="image">
+  <link rel="stylesheet" href="preview.css">
+  <script defer src="preview.js"></script>
+</head>
+<body>
+  <header class="folio wrap">
+    <div><span class="folio-mark" aria-hidden="true"></span><strong>Acorde</strong><span class="folio-slash">/</span><span>Laboratório de movimento</span></div>
+    <button id="theme" class="quiet theme" type="button" aria-label="Modo Dia" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="10" cy="10" r="3.3"/><path d="M10 1.5v3m0 11v3M1.5 10h3m11 0h3M4 4l2 2m8 8 2 2M4 16l2-2m8-8 2-2"/></svg><span>Modo Dia</span></button>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <p class="kicker section-index">Estudos de carregamento</p>
+        <h1 id="title">Antes da prateleira</h1>
+      </div>
+      <p>Cinco formas de esperar pela mesma coleção.<br class="wide"> Escolhe um estudo e compara a chegada.</p>
+    </section>
+
+    <nav class="studies" id="studies" aria-label="Propostas de movimento">
+      <button type="button" data-study="0" aria-pressed="false" aria-controls="comparison">
+        <span class="num">01</span><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M7 23V10l5-3h9l5 3v13zM14 7V3h6v4M3 19l26-8"/></svg><span>Vidro</span>
+      </button>
+      <button type="button" data-study="1" aria-pressed="false" aria-controls="comparison">
+        <span class="num">02</span><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M11 20V9h10v11M14 9V5h4v4M4 20h24M4 24h24"/></svg><span>Prateleira</span>
+      </button>
+      <button type="button" data-study="2" aria-pressed="true" aria-controls="comparison">
+        <span class="num">03</span><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M3 16l26-6 2 6-26 6zM10 2c-2 2.8-3 4-3 5.5a3 3 0 0 0 6 0C13 6 12 4.8 10 2Z"/></svg><span>Mouillette</span>
+      </button>
+      <button type="button" data-study="3" aria-pressed="false" aria-controls="comparison">
+        <span class="num">04</span><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M11 4h10M4 10v12h9m15-12v12h-9M16 8v16M7 13h5m8 4h5"/></svg><span>Reflexos</span>
+      </button>
+      <button type="button" data-study="4" aria-pressed="false" aria-controls="comparison">
+        <span class="num">05</span><svg viewBox="0 0 32 28" aria-hidden="true"><path d="M4 5c12 0 12 8 24 6M4 14h24M4 23c12 0 12-8 24-6"/></svg><span>Acorde</span>
+      </button>
+    </nav>
+
+    <section class="comparison" id="comparison" aria-label="Comparador interativo">
+      <div class="study-heading">
+        <div>
+          <p class="kicker section-index" id="category">03 / CAPILARIDADE</p>
+          <h2 id="study-name">Prova em papel</h2>
+        </div>
+        <button id="replay" class="primary" type="button"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8a6.1 6.1 0 1 1 .6 6.3M4 3.9v4.3h4.4"/></svg>Replay</button>
+      </div>
+
+      <div class="settings">
+        <div class="setting-row"><span id="delay-label">Espera simulada</span><div class="segmented" role="group" aria-labelledby="delay-label"><button data-delay="900" aria-pressed="true" type="button">Curta <small>0,9 s</small></button><button data-delay="3600" aria-pressed="false" type="button">Longa <small>3,6 s</small></button></div></div>
+        <div class="setting-row"><button id="ready" class="quiet ready" type="button">Dados prontos <span aria-hidden="true">↗</span></button></div>
+      </div>
+
+      <figure class="specimen">
+        <div class="specimen-bar"><span class="kicker">Ecrã de ensaio</span><span id="phase" data-phase="waiting"><i aria-hidden="true"></i><span>Espera</span></span></div>
+        <div class="phone">
+          <div class="app-top"><span class="app-word">Acorde</span><span class="app-edition">ARQUIVO OLFATIVO</span></div>
+          <div class="app-hero"><p class="kicker">Coleção pessoal</p><p class="app-title">A minha<br>prateleira</p></div>
+          <div class="app-tabs"><span>Coleção <b>2</b></span><span>Desejos <b>1</b></span></div>
+          <div class="app-data" id="app-data" aria-busy="true">
+            <svg id="stage" viewBox="0 0 352 232" aria-hidden="true"></svg>
+            <div class="app-captions" id="captions" aria-hidden="true">
+              <div><span>ARMAF</span><strong>Club de Nuit Intense Man</strong><small>EDP · 200 ml</small></div>
+              <div><span>HERMÈS</span><strong>Terre d’Hermès</strong><small>EDT · 100 ml</small></div>
+            </div>
+            <div class="app-total" id="app-total" aria-hidden="true"><span>Valor estimado</span><strong>138,00 €</strong></div>
+          </div>
+        </div>
+        <figcaption class="specimen-caption"><span>AÇO E ARDÓSIA</span><span>MONTRA · VISTA MOBILE</span></figcaption>
+      </figure>
+
+      <div class="timeline" aria-label="Inspeção do movimento">
+        <div class="timeline-head"><div class="playback"><button id="play" class="quiet" type="button">Reproduzir</button><button id="speed" class="quiet" type="button" aria-label="Velocidade de reprodução normal" aria-pressed="false">1×</button></div><output id="clock" for="seek">0,72 s</output></div>
+        <input id="seek" type="range" min="0" max="1220" value="720" step="1" aria-label="Tempo do ensaio simulado">
+        <div class="phase-jumps" role="group" aria-label="Ver um momento"><button type="button" data-jump="enter" aria-pressed="false">Entrada</button><button type="button" data-jump="waiting" aria-pressed="true">Espera</button><button type="button" data-jump="exit" aria-pressed="false">Saída</button><button type="button" data-jump="complete" aria-pressed="false">Montra</button></div>
+      </div>
+
+      <div class="notes">
+        <p class="lead" id="study-lead"></p>
+        <dl id="beats"><div><dt>Entrada</dt><dd id="beat-enter"></dd></div><div><dt>Espera</dt><dd id="beat-wait"></dd></div><div><dt>Saída</dt><dd id="beat-exit"></dd></div></dl>
+        <p class="policy">Os tempos são só para comparar. Na app, a montra começa a aparecer assim que os dados chegam, mesmo a meio de um gesto.</p>
+      </div>
+    </section>
+
+    <section class="references" aria-labelledby="references-title">
+      <aside class="decision" aria-labelledby="decision-title">
+        <h3 id="decision-title">Direção a explorar</h3>
+        <p><strong>03 · Prova em papel</strong> fica em destaque. <strong>01 · Vidro em corte</strong> e <strong>02 · Pouso na prateleira</strong> ficam guardadas como referências para futuras interações. A escolha ainda não está integrada na app.</p>
+      </aside>
+      <p class="kicker section-index">Caderno de referências</p>
+      <h2 id="references-title">O que observámos</h2>
+      <ol>
+        <li><div><h3>Valentino Uomo</h3><span>01 · Animação de produto</span></div><p>Na sequência <em>Reflections</em>, a geometria do vidro conduz a luz. Adaptei a passagem que dá volume ao frasco. Ficaram de fora as facetas do Valentino e o efeito caleidoscópico. <a href="https://mattiasperesini.com/work/valentino-uomo/">Ver Reflections ↗</a></p></li>
+        <li><div><h3>merjs · Streaming SSR</h3><span>02 · Carregamento real</span></div><p>Ao recarregar, os cartões de meteorologia ocupam o lugar dos esqueletos à medida que chegam os dados. Adaptei a geometria que sobrevive à espera, sem copiar o brilho em barras. <a href="https://merlionjs.com/stream-demo">Experimentar ↗</a></p></li>
+        <li><div><h3>CandleScience</h3><span>03 · Demonstração de um gesto</span></div><p>A partir de 1:19, a tira de papel é mergulhada e pousada antes da avaliação. Mantive o contacto do líquido com o papel. A gota suspensa e a composição que aparece na mancha são invenções da proposta, sem reproduzir o ritual todo. <a href="https://www.youtube.com/watch?v=VL2cw7Mro2g&amp;t=79s">Ver aos 1:19 ↗</a></p></li>
+        <li><div><h3>Maxon · Create with Maxon</h3><span>04 · Tutorial de animação de produto</span></div><p>A sessão de luz do frasco começa aos 11:50. A leitura da tampa e do vidro pede tratamentos diferentes. Traduzi essa diferença em três recortes que encaixam, sem a câmara nem as cáusticas do anúncio. <a href="https://www.youtube.com/watch?v=3BS-LKXnFEo&amp;t=710s">Ver aos 11:50 ↗</a></p></li>
+        <li><div><h3>Builders Club · Gabrielle Chanel</h3><span>05 · Filme de produto</span></div><p>Antes da revelação final, a flor transforma-se em água ondulante e depois em tecido. Retive a continuidade entre formas para ligar três notas. Deixei de fora as flores, as simulações e o fecho publicitário. <a href="https://motionographer.com/news/builders-club-launch-new-campaign-for-the-gabrielle-chanel-perfume-range/">Ver o Director’s Cut ↗</a></p></li>
+      </ol>
+    </section>
+    <footer><span>Acorde · Estudo de movimento</span><span>Sem integração na app</span></footer>
+  </main>
+</body>
+</html>

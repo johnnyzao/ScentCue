@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_canvas">#1C2328</color>
+    <color name="splash_ink">#F0F2F1</color>
+    <color name="splash_accent">#A7BEC7</color>
+    <bool name="brand_light_bars">false</bool>
+</resources>

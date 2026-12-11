@@ -1,3 +1,7 @@
+import 'package:scent_cue/src/shelf_stage.dart';
+import 'package:scent_cue/src/locale.dart';
+import 'package:scent_cue/src/editorial_gallery.dart';
+
 import 'dart:async';
 
 import 'package:scent_cue/main.dart';
@@ -65,6 +69,142 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late OfflineCatalogue full;
   setUpAll(() async => full = await OfflineCatalogue.load());
+
+  test('menu layers follow one reversible clock even when retargeted', () {
+    final motion = ScentCueTabMotion(const TestVSync());
+    addTearDown(motion.dispose);
+    motion.select(1);
+    expect(motion.clock.duration?.inMilliseconds, 570);
+    expect(motion.panelOffset, const Offset(27, 9));
+    expect(motion.panelOpacity, .70);
+    final start = motion.pose(0);
+    motion.clock.value = .3;
+    final previous = motion.pose(0), incoming = motion.pose(1);
+    expect(previous.dx, lessThan(0));
+    expect(incoming.dx, greaterThan(0));
+    expect(incoming.dx - previous.dx, closeTo(1, .001));
+    motion.clock.value = .8;
+    expect(motion.glow, closeTo(0, .01));
+    motion.clock.value = 0;
+    expect(motion.pose(0), start);
+    motion.clock.value = .3;
+    expect(motion.pose(1), incoming);
+    motion.select(0);
+    expect(motion.pose(0), previous);
+    expect(motion.pose(1), incoming);
+    motion.clock.value = 1;
+    expect(motion.pose(0), start);
+    expect(motion.pose(1).opacity, 0);
+  });
+
+  testWidgets('menu respects reduced motion and a manual full-motion choice', (
+    tester,
+  ) async {
+    _phone(tester);
+    final prefs = Preferences()..motion = 'reduced';
+    await tester.pumpWidget(
+      ScentCueApp(
+        prefs: prefs,
+        store: _Disk().store,
+        catalogue: OfflineCatalogue.basic,
+      ),
+    );
+    await tester.pumpAndSettle();
+    final motion = tester
+        .widget<ScentCueNavigationBar>(find.byType(ScentCueNavigationBar))
+        .motion;
+    await tester.tap(_nav('Explorar'));
+    await tester.pump();
+    expect(motion.clock.value, 1);
+    expect(motion.clock.isAnimating, isFalse);
+    await prefs.update(movement: 'full');
+    await tester.pumpAndSettle();
+    await tester.tap(_nav('Desejos'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 190));
+    expect(motion.clock.isAnimating, isTrue);
+    expect(motion.glow, greaterThan(.8));
+    await tester.pumpAndSettle();
+    expect(motion.pose(2).dx, 0);
+  });
+
+  testWidgets(
+    'photographic cover opens the exact credited version with its notes',
+    (tester) async {
+      _phone(tester);
+      final records = covers(full);
+      expect(records.length, 3);
+      expect(
+        records.every((e) => e.photo?.depiction == PhotoDepiction.bottle),
+        isTrue,
+      );
+      expect(records.first.concentration, 'EDP');
+      expect(records.first.pyramid?.heart, ['Jasmim', 'Rosa']);
+      await tester.pumpWidget(
+        ScentCueApp(
+          catalogue: full,
+          store: (load: () async => [], save: (_) async {}),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await _tap(tester, find.byTooltip('Abrir ficha'));
+      expect(find.text('Fotografia por confirmar'), findsNothing);
+      expect(find.text('FOTOGRAFIA DO FRASCO'), findsOneWidget);
+      expect(find.text('Crédito da imagem'), findsOneWidget);
+      await _tap(tester, find.text('Voltar à Prateleira'));
+      await tester.drag(find.byType(PageView), const Offset(-290, 0));
+      await tester.pumpAndSettle();
+      expect(find.text('Santal 33'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'a nota abre resultados e limpar recupera todas as edições sem duplicados',
+    (tester) async {
+      _phone(tester);
+      await tester.pumpWidget(
+        ScentCueApp(
+          catalogue: full,
+          store: (load: () async => [], save: (_) async {}),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await _tap(tester, find.text('Rosa'));
+      final count = full.search('', include: {'Rosa'}).length;
+      expect(find.text('${catalogueCount(count)} RESULTADOS'), findsOneWidget);
+      await _tap(tester, find.text('Limpar filtros'));
+      expect(
+        find.text('${catalogueCount(full.perfumes.length)} RESULTADOS'),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'a montra de uma coleção pessoal mantém a rotação e identifica o estudo',
+    (tester) async {
+      _phone(tester);
+      const item = CollectionEntry(
+        id: 'mine',
+        catalogId: 'armaf',
+        destination: Destination.collection,
+      );
+      await tester.pumpWidget(
+        ScentCueApp(
+          catalogue: OfflineCatalogue.basic,
+          store: (load: () async => [item], save: (_) async {}),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(ShelfStage), findsOneWidget);
+      expect(find.byType(BottlePicture), findsOneWidget);
+      await _tap(tester, find.byType(BottlePicture));
+      expect(find.text('Estudo 3D'), findsOneWidget);
+      expect(find.byType(BottleShowcase), findsOneWidget);
+      expect(find.byType(ExpansionTile), findsNothing);
+    },
+  );
 
   test('o rasto retoma da posição visível e assenta no último destino', () {
     final motion = ScentCueTabMotion(const TestVSync());
@@ -370,11 +510,12 @@ void main() {
     expect(find.text('Tam Dao'), findsNothing);
     await _tap(tester, find.text('Encre Noire'));
     expect(find.text('Voltar a Explorar'), findsOneWidget);
-    expect(find.textContaining('não representa o frasco real'), findsOneWidget);
+    expect(find.text('Fotografia por confirmar'), findsOneWidget);
+    expect(find.byType(BottleViewer), findsNothing);
     await _tap(tester, find.text('Guardar perfume'));
     await _tap(tester, find.text('Desejos'));
     await _enter(tester, 'Volume (ml)', '100');
-    expect(_field('Preço-alvo (€)'), findsNothing);
+    expect(_field('Preço-alvo (€)'), findsOneWidget);
     await _tap(tester, find.text('Guardar em Desejos'));
     expect(find.text('Encre Noire'), findsOneWidget);
     expect(
@@ -407,14 +548,14 @@ void main() {
       ScentCueApp(store: disk.store, catalogue: OfflineCatalogue.basic),
     );
     await tester.pumpAndSettle();
-    await _tap(tester, find.text('Adicionar'));
+    await _tap(tester, find.byTooltip('Adicionar perfume'));
     await _tap(tester, find.text('Entrada manual'));
     await _enter(tester, 'Volume (ml)', '0');
-    expect(_field('Preço pago (€)'), findsNothing);
+    expect(_field('Preço pago (€)'), findsOneWidget);
     final save = find.text('Guardar em Coleção');
     await _tap(tester, save);
     expect(find.text('Indica o nome do perfume.'), findsOneWidget);
-    expect(find.textContaining('Indica um volume inteiro'), findsOneWidget);
+    expect(find.textContaining('Indica um volume entre'), findsOneWidget);
 
     await _enter(tester, 'Nome do perfume', '  Mar de Cedro  ');
     await _enter(tester, 'Marca (opcional)', 'Oficina');
@@ -438,7 +579,13 @@ void main() {
     expect(disk.data.length, 3);
     disk.gate!.complete();
     await tester.pumpAndSettle();
-    expect(find.text('Mar de Cedro'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(ShelfStage),
+        matching: find.text('Mar de Cedro'),
+      ),
+      findsOneWidget,
+    );
     expect(find.text('Mar de Cedro guardado na coleção.'), findsOneWidget);
     expect(find.byType(BottleArrival), findsOneWidget);
     expect(disk.data.last['priceCents'], isNull);

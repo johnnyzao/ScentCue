@@ -1,3 +1,5 @@
+import 'locale.dart';
+
 import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -134,16 +136,18 @@ class BottleShowcase extends StatelessWidget {
                 left: 15,
                 top: 14,
                 child: Text(
-                  'MONTRA',
+                  context.t('MONTRA', 'SHOWCASE'),
                   style: indexLabel(const Color(0xff59472e)),
                 ),
               ),
               if (interactive) ...[
                 const Positioned(right: 11, top: 10, child: _StageTag('360°')),
-                const Positioned(
+                Positioned(
                   right: 11,
                   bottom: 10,
-                  child: _StageTag('ARRASTA PARA RODAR'),
+                  child: _StageTag(
+                    context.t('ARRASTA PARA RODAR', 'DRAG TO ROTATE'),
+                  ),
                 ),
               ],
             ],
